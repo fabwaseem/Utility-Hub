@@ -106,6 +106,16 @@ const NumberBase = lazy(() => import("./pages/tools/number-base"));
 const SVGSprite = lazy(() => import("./pages/tools/svg-sprite"));
 const DockerCompose = lazy(() => import("./pages/tools/docker-compose"));
 const CSSTextStroke = lazy(() => import("./pages/tools/css-text-stroke"));
+const TsConfigGen = lazy(() => import("./pages/tools/tsconfig-gen"));
+const NginxConfig = lazy(() => import("./pages/tools/nginx-config"));
+const GradientText = lazy(() => import("./pages/tools/gradient-text"));
+const SlugGenerator = lazy(() => import("./pages/tools/slug-generator"));
+const YamlFormatter = lazy(() => import("./pages/tools/yaml-formatter"));
+const RegexCheatsheet = lazy(() => import("./pages/tools/regex-cheatsheet"));
+const ESLintConfig = lazy(() => import("./pages/tools/eslint-config"));
+const CommitMessage = lazy(() => import("./pages/tools/commit-message"));
+const CSSOutline = lazy(() => import("./pages/tools/css-outline"));
+const PrettierConfig = lazy(() => import("./pages/tools/prettier-config"));
 
 function LoadingFallback() {
   return (
@@ -217,6 +227,16 @@ function Router() {
         <Route path="/tools/svg-sprite" component={SVGSprite} />
         <Route path="/tools/docker-compose" component={DockerCompose} />
         <Route path="/tools/css-text-stroke" component={CSSTextStroke} />
+        <Route path="/tools/tsconfig-gen" component={TsConfigGen} />
+        <Route path="/tools/nginx-config" component={NginxConfig} />
+        <Route path="/tools/gradient-text" component={GradientText} />
+        <Route path="/tools/slug-generator" component={SlugGenerator} />
+        <Route path="/tools/yaml-formatter" component={YamlFormatter} />
+        <Route path="/tools/regex-cheatsheet" component={RegexCheatsheet} />
+        <Route path="/tools/eslint-config" component={ESLintConfig} />
+        <Route path="/tools/commit-message" component={CommitMessage} />
+        <Route path="/tools/css-outline" component={CSSOutline} />
+        <Route path="/tools/prettier-config" component={PrettierConfig} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

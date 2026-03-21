@@ -2,7 +2,7 @@
 
 This is a pnpm workspace monorepo designed for full-stack development using TypeScript. It consolidates shared libraries and deployable applications, with a primary focus on "Toolify," an all-in-one suite of developer and designer utilities. The project aims to provide a robust and scalable architecture for client-side SaaS-style web applications.
 
-Toolify is envisioned as a premium, client-side SaaS-style web app requiring no backend. It features a unique Kinetic Typography brutalist design system and offers 90 pro-grade tools for developers and designers, covering areas like SVG generation, color tools, text manipulation, code formatting, and more. Each tool supports multi-format export, presets, and undo/redo functionality.
+Toolify is envisioned as a premium, client-side SaaS-style web app requiring no backend. It features a unique Kinetic Typography brutalist design system and offers 100 pro-grade tools for developers and designers, covering areas like SVG generation, color tools, text manipulation, code formatting, config generators, and more. Each tool supports multi-format export, presets, and undo/redo functionality.
 
 # User Preferences
 
@@ -43,7 +43,7 @@ Toolify is built with React 19, Vite, and TypeScript. It leverages Tailwind CSS 
 
 ### Technical Implementations (Toolify Tools)
 
-All 90 tools are client-side only and include features like multi-format export, presets, and undo/redo. Security considerations for client-side operations include:
+All 100 tools are client-side only and include features like multi-format export, presets, and undo/redo. Security considerations for client-side operations include:
 - Markdown preview: Input escaping and URL sanitization.
 - SVG tools: Hex validation for color interpolation.
 - UUID/Password generation: Uses `crypto.randomUUID()` and `crypto.getRandomValues()` for cryptographic security.
