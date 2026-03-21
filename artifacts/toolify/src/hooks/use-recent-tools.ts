@@ -27,9 +27,7 @@ export function useRecentTools() {
 
   const addRecentTool = (tool: ToolMeta) => {
     setRecent(prev => {
-      // Remove if exists
       const filtered = prev.filter(t => t.id !== tool.id);
-      // Add to front, cap at 5
       const newRecent = [tool, ...filtered].slice(0, 5);
       
       try {
@@ -45,11 +43,15 @@ export function useRecentTools() {
   return { recent, addRecentTool };
 }
 
-// Master registry of tools
 export const TOOLS_CATALOG: ToolMeta[] = [
   { id: 'blob', name: 'Blob Generator', path: '/tools/blob-generator', icon: 'Wand2', category: 'Design', description: 'Generate organic SVG blob shapes' },
   { id: 'gradient', name: 'Gradient Generator', path: '/tools/gradient-generator', icon: 'Palette', category: 'Design', description: 'Create beautiful CSS gradients' },
   { id: 'palette', name: 'Color Palette', path: '/tools/color-palette', icon: 'Layers', category: 'Design', description: 'Generate harmonious color palettes' },
   { id: 'shadow', name: 'Box Shadow', path: '/tools/box-shadow', icon: 'Box', category: 'Design', description: 'Craft perfect CSS box shadows' },
   { id: 'json', name: 'JSON Formatter', path: '/tools/json-formatter', icon: 'Code', category: 'Dev', description: 'Format and validate JSON instantly' },
+  { id: 'text-effect', name: 'Text Effects', path: '/tools/text-effects', icon: 'Type', category: 'Design', description: 'Stroke, gradient & animated text effects' },
+  { id: 'glassmorphism', name: 'Glassmorphism', path: '/tools/glassmorphism', icon: 'Glasses', category: 'Design', description: 'Generate glass-style UI effects' },
+  { id: 'spacing', name: 'Spacing & Layout', path: '/tools/spacing', icon: 'LayoutGrid', category: 'Dev', description: 'Visualize padding, margin & flex layouts' },
+  { id: 'svg-shapes', name: 'SVG Shapes', path: '/tools/svg-shapes', icon: 'Pentagon', category: 'Design', description: 'Generate waves, curves & dividers' },
+  { id: 'hash-encode', name: 'Hash & Encode', path: '/tools/hash-encode', icon: 'Lock', category: 'Dev', description: 'Base64, URL, HTML encoding & SHA hashing' },
 ];

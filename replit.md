@@ -43,12 +43,17 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
 - **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
-- **5 pro-grade tools** (all with multi-format export, presets, undo/redo, URL sharing):
-  1. Blob Generator — Multi-layer SVG blobs with style presets (Organic/Liquid/Sharp/Abstract/Smooth), gradient fills, blend modes, lock properties, PNG/JPG/WebP/SVG download
-  2. Gradient Generator — Linear/Radial/Conic gradients with unlimited stops, mood presets (Sunset/Ocean/Cyberpunk/Forest/etc.), animation toggle, grain/noise overlay, 1920x1080 image export
-  3. Color Palette Generator — 6 harmony modes (Analogous/Complementary/Triadic/Split-Complementary/Monochromatic/Tetradic), shade/tint generator, WCAG contrast checker, HSL info, Figma token export
-  4. Box Shadow Generator — Multi-layer shadows, inset toggle, Neumorphism mode (raised/pressed with light angle), Glass presets, preview on different element shapes (card/button/circle/input)
-  5. JSON Formatter — 5 view modes (Formatted/Tree/TypeScript types/Zod schema/Diff), collapsible tree with path copy, search, configurable indent, JSON diff viewer
+- **10 pro-grade tools** (all with multi-format export, presets, undo/redo):
+  1. Blob Generator — Multi-layer SVG blobs with style presets, gradient fills, blend modes, PNG/JPG/WebP/SVG download
+  2. Gradient Generator — Linear/Radial/Conic gradients, mood presets, animation, grain overlay, image export
+  3. Color Palette Generator — 6 harmony modes, shade/tint generator, WCAG contrast checker, Figma tokens
+  4. Box Shadow Generator — Multi-layer shadows, Neumorphism mode, Glass presets, shape previews
+  5. JSON Formatter — 5 view modes (Formatted/Tree/TS types/Zod/Diff), collapsible tree, search
+  6. Text Effects — Stroke, gradient, shadow, glow, retro text effects with CSS/Tailwind export
+  7. Glassmorphism — Blur, transparency, border controls with live glass card preview
+  8. Spacing & Layout — Padding/margin/gap visualizer with flex/grid mode, CSS/Tailwind export
+  9. SVG Shapes — Wave, curve, zigzag, steps, blob-divider generators with multi-layer support
+  10. Hash & Encode — Base64, URL, HTML encode/decode + SHA-1/256/384/512 hashing
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
@@ -79,14 +84,18 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
 - Default dark mode (forced)
 
 ### Key Files (Toolify)
-- `artifacts/toolify/src/App.tsx` — Router + dark mode init
+- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading
 - `artifacts/toolify/src/index.css` — Design tokens (HSL CSS variables)
-- `artifacts/toolify/src/pages/landing.tsx` — Landing page
-- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory
-- `artifacts/toolify/src/pages/tools/` — Individual tool pages
+- `artifacts/toolify/src/pages/landing.tsx` — Landing page (hero, marquees, FAQ, "why this exists")
+- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (10 tools)
+- `artifacts/toolify/src/pages/tools/` — Individual tool pages (10 tools)
 - `artifacts/toolify/src/components/navbar.tsx` — Sticky navbar
 - `artifacts/toolify/src/components/tool-layout.tsx` — Reusable tool wrapper
-- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG
+- `artifacts/toolify/src/components/kinetic-heading.tsx` — Reusable kinetic typography heading
+- `artifacts/toolify/src/components/marquee-row.tsx` — Reusable marquee primitive
+- `artifacts/toolify/src/components/brutal-card.tsx` — Reusable brutalist card with decorative number
+- `artifacts/toolify/src/components/faq-accordion.tsx` — Animated FAQ accordion
+- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (10 tools)
 
 ## TypeScript & Composite Projects
 

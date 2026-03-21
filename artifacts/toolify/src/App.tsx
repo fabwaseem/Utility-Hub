@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { NoiseTexture } from "@/components/noise-texture";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 
 function ForceDark() {
   useEffect(() => {
@@ -14,27 +14,52 @@ function ForceDark() {
 
 import Landing from "./pages/landing";
 import Dashboard from "./pages/dashboard";
-import BlobGenerator from "./pages/tools/blob-generator";
-import GradientGenerator from "./pages/tools/gradient-generator";
-import ColorPalette from "./pages/tools/color-palette";
-import BoxShadow from "./pages/tools/box-shadow";
-import JsonFormatter from "./pages/tools/json-formatter";
 import NotFound from "./pages/not-found";
+
+const BlobGenerator = lazy(() => import("./pages/tools/blob-generator"));
+const GradientGenerator = lazy(() => import("./pages/tools/gradient-generator"));
+const ColorPalette = lazy(() => import("./pages/tools/color-palette"));
+const BoxShadow = lazy(() => import("./pages/tools/box-shadow"));
+const JsonFormatter = lazy(() => import("./pages/tools/json-formatter"));
+const TextEffects = lazy(() => import("./pages/tools/text-effects"));
+const Glassmorphism = lazy(() => import("./pages/tools/glassmorphism"));
+const Spacing = lazy(() => import("./pages/tools/spacing"));
+const SVGShapes = lazy(() => import("./pages/tools/svg-shapes"));
+const HashEncode = lazy(() => import("./pages/tools/hash-encode"));
+
+function LoadingFallback() {
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="text-center">
+        <span className="text-4xl font-bold uppercase tracking-tighter text-muted-foreground animate-pulse">
+          Loading...
+        </span>
+      </div>
+    </div>
+  );
+}
 
 const queryClient = new QueryClient();
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Landing} />
-      <Route path="/tools" component={Dashboard} />
-      <Route path="/tools/blob-generator" component={BlobGenerator} />
-      <Route path="/tools/gradient-generator" component={GradientGenerator} />
-      <Route path="/tools/color-palette" component={ColorPalette} />
-      <Route path="/tools/box-shadow" component={BoxShadow} />
-      <Route path="/tools/json-formatter" component={JsonFormatter} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={<LoadingFallback />}>
+      <Switch>
+        <Route path="/" component={Landing} />
+        <Route path="/tools" component={Dashboard} />
+        <Route path="/tools/blob-generator" component={BlobGenerator} />
+        <Route path="/tools/gradient-generator" component={GradientGenerator} />
+        <Route path="/tools/color-palette" component={ColorPalette} />
+        <Route path="/tools/box-shadow" component={BoxShadow} />
+        <Route path="/tools/json-formatter" component={JsonFormatter} />
+        <Route path="/tools/text-effects" component={TextEffects} />
+        <Route path="/tools/glassmorphism" component={Glassmorphism} />
+        <Route path="/tools/spacing" component={Spacing} />
+        <Route path="/tools/svg-shapes" component={SVGShapes} />
+        <Route path="/tools/hash-encode" component={HashEncode} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   );
 }
 
