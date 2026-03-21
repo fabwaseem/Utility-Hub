@@ -43,7 +43,7 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
 - **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
-- **10 pro-grade tools** (all with multi-format export, presets, undo/redo):
+- **20 pro-grade tools** (all with multi-format export, presets, undo/redo):
   1. Blob Generator — Multi-layer SVG blobs with style presets, gradient fills, blend modes, PNG/JPG/WebP/SVG download
   2. Gradient Generator — Linear/Radial/Conic gradients, mood presets, animation, grain overlay, image export
   3. Color Palette Generator — 6 harmony modes, shade/tint generator, WCAG contrast checker, Figma tokens
@@ -54,6 +54,16 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
   8. Spacing & Layout — Padding/margin/gap visualizer with flex/grid mode, CSS/Tailwind export
   9. SVG Shapes — Wave, curve, zigzag, steps, blob-divider generators with multi-layer support
   10. Hash & Encode — Base64, URL, HTML encode/decode + SHA-1/256/384/512 hashing
+  11. Clip-Path Editor — Visual polygon editor with draggable points, shape presets, CSS/SVG export
+  12. Flexbox Playground — Interactive flexbox builder with explain mode, CSS/Tailwind export
+  13. Border Radius — Simple & elliptical modes, organic shape generator, CSS export
+  14. Regex Tester — Live match highlighting, capture groups, replace preview, JS snippet export
+  15. JWT Decoder — Client-side JWT decode, header/payload display, expiry timeline visualization
+  16. CSS Filters — 9 filter sliders, before/after preview, preset filters (vintage, neon, etc.)
+  17. Unit Converter — CSS (px/rem/em/vw), length, weight, time, data, temperature conversions
+  18. Markdown Preview — Live editor with styled preview, GitHub-style rendering, HTML export
+  19. UUID Generator — UUID v4 (crypto.randomUUID), Nano ID, custom patterns, bulk generation up to 1000
+  20. Base64 File — File drag & drop to Base64, text encode/decode, auto-detection
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
@@ -83,19 +93,26 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
 - **Accessibility**: prefers-reduced-motion respected for marquees and animations
 - Default dark mode (forced)
 
+### Security
+- Markdown preview: Input escaped with `escapeHtml()` before parsing, URL sanitization for links
+- SVG tools: `sanitizeColor` hex validation before SVG interpolation
+- UUID/ID generation: Uses `crypto.randomUUID()` / `crypto.getRandomValues()` (cryptographic)
+- JWT Decoder: Labels as "DECODED" not "VALID" (no signature verification — client-side only)
+- URL decode: try/catch error handling
+
 ### Key Files (Toolify)
-- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading
+- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (20 tool routes)
 - `artifacts/toolify/src/index.css` — Design tokens (HSL CSS variables)
 - `artifacts/toolify/src/pages/landing.tsx` — Landing page (hero, marquees, FAQ, "why this exists")
-- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (10 tools)
-- `artifacts/toolify/src/pages/tools/` — Individual tool pages (10 tools)
+- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (20 tools)
+- `artifacts/toolify/src/pages/tools/` — Individual tool pages (20 tools)
 - `artifacts/toolify/src/components/navbar.tsx` — Sticky navbar
 - `artifacts/toolify/src/components/tool-layout.tsx` — Reusable tool wrapper
 - `artifacts/toolify/src/components/kinetic-heading.tsx` — Reusable kinetic typography heading
 - `artifacts/toolify/src/components/marquee-row.tsx` — Reusable marquee primitive
 - `artifacts/toolify/src/components/brutal-card.tsx` — Reusable brutalist card with decorative number
 - `artifacts/toolify/src/components/faq-accordion.tsx` — Animated FAQ accordion
-- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (10 tools)
+- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (20 tools)
 
 ## TypeScript & Composite Projects
 

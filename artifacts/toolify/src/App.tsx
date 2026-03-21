@@ -26,6 +26,16 @@ const Glassmorphism = lazy(() => import("./pages/tools/glassmorphism"));
 const Spacing = lazy(() => import("./pages/tools/spacing"));
 const SVGShapes = lazy(() => import("./pages/tools/svg-shapes"));
 const HashEncode = lazy(() => import("./pages/tools/hash-encode"));
+const ClipPath = lazy(() => import("./pages/tools/clip-path"));
+const Flexbox = lazy(() => import("./pages/tools/flexbox"));
+const BorderRadius = lazy(() => import("./pages/tools/border-radius"));
+const Regex = lazy(() => import("./pages/tools/regex"));
+const JWT = lazy(() => import("./pages/tools/jwt"));
+const CSSFilters = lazy(() => import("./pages/tools/css-filters"));
+const UnitConverter = lazy(() => import("./pages/tools/unit-converter"));
+const Markdown = lazy(() => import("./pages/tools/markdown"));
+const UUIDGenerator = lazy(() => import("./pages/tools/uuid"));
+const Base64File = lazy(() => import("./pages/tools/base64-file"));
 
 function LoadingFallback() {
   return (
@@ -57,6 +67,16 @@ function Router() {
         <Route path="/tools/spacing" component={Spacing} />
         <Route path="/tools/svg-shapes" component={SVGShapes} />
         <Route path="/tools/hash-encode" component={HashEncode} />
+        <Route path="/tools/clip-path" component={ClipPath} />
+        <Route path="/tools/flexbox" component={Flexbox} />
+        <Route path="/tools/border-radius" component={BorderRadius} />
+        <Route path="/tools/regex" component={Regex} />
+        <Route path="/tools/jwt" component={JWT} />
+        <Route path="/tools/css-filters" component={CSSFilters} />
+        <Route path="/tools/unit-converter" component={UnitConverter} />
+        <Route path="/tools/markdown" component={Markdown} />
+        <Route path="/tools/uuid" component={UUIDGenerator} />
+        <Route path="/tools/base64-file" component={Base64File} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
