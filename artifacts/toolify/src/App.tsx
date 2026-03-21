@@ -66,6 +66,16 @@ const HTTPStatus = lazy(() => import("./pages/tools/http-status"));
 const TypeScale = lazy(() => import("./pages/tools/type-scale"));
 const TailwindConvert = lazy(() => import("./pages/tools/tailwind-convert"));
 const DataGen = lazy(() => import("./pages/tools/data-gen"));
+const TextShadow = lazy(() => import("./pages/tools/text-shadow"));
+const RegexGen = lazy(() => import("./pages/tools/regex-gen"));
+const JSONPath = lazy(() => import("./pages/tools/json-path"));
+const CSSColumns = lazy(() => import("./pages/tools/css-columns"));
+const ColorBlind = lazy(() => import("./pages/tools/color-blind"));
+const FaviconGen = lazy(() => import("./pages/tools/favicon-gen"));
+const ScrollAnimation = lazy(() => import("./pages/tools/scroll-animation"));
+const OGImage = lazy(() => import("./pages/tools/og-image"));
+const CSSCounter = lazy(() => import("./pages/tools/css-counter"));
+const RequestBuilder = lazy(() => import("./pages/tools/request-builder"));
 
 function LoadingFallback() {
   return (
@@ -137,6 +147,16 @@ function Router() {
         <Route path="/tools/type-scale" component={TypeScale} />
         <Route path="/tools/tailwind-convert" component={TailwindConvert} />
         <Route path="/tools/data-gen" component={DataGen} />
+        <Route path="/tools/text-shadow" component={TextShadow} />
+        <Route path="/tools/regex-gen" component={RegexGen} />
+        <Route path="/tools/json-path" component={JSONPath} />
+        <Route path="/tools/css-columns" component={CSSColumns} />
+        <Route path="/tools/color-blind" component={ColorBlind} />
+        <Route path="/tools/favicon-gen" component={FaviconGen} />
+        <Route path="/tools/scroll-animation" component={ScrollAnimation} />
+        <Route path="/tools/og-image" component={OGImage} />
+        <Route path="/tools/css-counter" component={CSSCounter} />
+        <Route path="/tools/request-builder" component={RequestBuilder} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

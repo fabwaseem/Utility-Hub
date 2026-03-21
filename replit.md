@@ -43,7 +43,7 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
 - **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
-- **50 pro-grade tools** (all with multi-format export, presets, undo/redo):
+- **60 pro-grade tools** (all with multi-format export, presets, undo/redo):
   1. Blob Generator — Multi-layer SVG blobs with style presets, gradient fills, blend modes, PNG/JPG/WebP/SVG download
   2. Gradient Generator — Linear/Radial/Conic gradients, mood presets, animation, grain overlay, image export
   3. Color Palette Generator — 6 harmony modes, shade/tint generator, WCAG contrast checker, Figma tokens
@@ -94,6 +94,16 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
   48. Typography Scale — Modular type scale calculator with 8 ratios, CSS/SCSS/Tailwind/clamp() export, font family presets
   49. CSS → Tailwind — CSS to Tailwind class converter with 70+ property mappings, conversion details, 6 presets
   50. Data Generator — Fake data generator with 18 field types, 4 templates, JSON/CSV/SQL/TypeScript export, identifier sanitization
+  51. Text Shadow — Multi-layer text shadow builder with 10 presets (Brutalist, Neon Glow, Retro 3D, Fire, Long Shadow, etc.), per-layer X/Y/blur/color controls
+  52. Regex Generator — Visual regex pattern builder with block-based UI, 6 presets (Email, URL, Phone, Hex, IP, Date), flag toggles, live test matching
+  53. JSON Path Finder — Interactive JSONPath query tool with sample data, path autocomplete, 10 quick presets, type badges, result copy
+  54. CSS Columns — Multi-column layout generator with count/width modes, 7 rule styles, column-fill, span-all, 8 presets
+  55. Color Blindness — 9 vision type simulator (Protanopia, Deuteranopia, Tritanopia, etc.), palette comparison, UI preview, 6 color presets
+  56. Favicon Generator — Emoji/letter/shape modes, 16 emoji presets, 6 shapes, 8 color themes, multi-size preview (16-128px), SVG download
+  57. Scroll Animation — 8 animation types with CSS + IntersectionObserver JS export, easing/duration/delay/threshold controls, live preview
+  58. OG Image Designer — 6 templates (Minimal/Blog/Product/Event/Gradient/Split), 8 color themes, 3 sizes, sanitized SVG output
+  59. CSS Counter — Counter-style generator with 9 styles + custom symbols, prefix/suffix, 12 presets (Numbered, Roman, Stars, Checks, Chapter, etc.)
+  60. Request Builder — HTTP request code generator for cURL/fetch/axios/Python/Go, method/URL/headers/body builder, 6 presets
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
@@ -133,18 +143,18 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
 - SQL Formatter: HTML entity escaping before `dangerouslySetInnerHTML`
 
 ### Key Files (Toolify)
-- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (50 tool routes)
+- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (60 tool routes)
 - `artifacts/toolify/src/index.css` — Design tokens (HSL CSS variables)
 - `artifacts/toolify/src/pages/landing.tsx` — Landing page (hero, marquees, FAQ, "why this exists")
-- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (50 tools)
-- `artifacts/toolify/src/pages/tools/` — Individual tool pages (50 tools)
+- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (60 tools)
+- `artifacts/toolify/src/pages/tools/` — Individual tool pages (60 tools)
 - `artifacts/toolify/src/components/navbar.tsx` — Sticky navbar
 - `artifacts/toolify/src/components/tool-layout.tsx` — Reusable tool wrapper
 - `artifacts/toolify/src/components/kinetic-heading.tsx` — Reusable kinetic typography heading
 - `artifacts/toolify/src/components/marquee-row.tsx` — Reusable marquee primitive
 - `artifacts/toolify/src/components/brutal-card.tsx` — Reusable brutalist card with decorative number
 - `artifacts/toolify/src/components/faq-accordion.tsx` — Animated FAQ accordion
-- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (50 tools)
+- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (60 tools)
 
 ## TypeScript & Composite Projects
 
