@@ -46,6 +46,16 @@ const ApiTester = lazy(() => import("./pages/tools/api-tester"));
 const ColorPicker = lazy(() => import("./pages/tools/color-picker"));
 const TextDiff = lazy(() => import("./pages/tools/text-diff"));
 const URLParser = lazy(() => import("./pages/tools/url-parser"));
+const CSSGrid = lazy(() => import("./pages/tools/css-grid"));
+const Lorem = lazy(() => import("./pages/tools/lorem"));
+const Timestamp = lazy(() => import("./pages/tools/timestamp"));
+const JsonTs = lazy(() => import("./pages/tools/json-ts"));
+const Chmod = lazy(() => import("./pages/tools/chmod"));
+const ColorConverter = lazy(() => import("./pages/tools/color-converter"));
+const MetaTags = lazy(() => import("./pages/tools/meta-tags"));
+const AspectRatio = lazy(() => import("./pages/tools/aspect-ratio"));
+const PlaceholderImages = lazy(() => import("./pages/tools/placeholder"));
+const CSSAnimation = lazy(() => import("./pages/tools/css-animation"));
 
 function LoadingFallback() {
   return (
@@ -97,6 +107,16 @@ function Router() {
         <Route path="/tools/color-picker" component={ColorPicker} />
         <Route path="/tools/text-diff" component={TextDiff} />
         <Route path="/tools/url-parser" component={URLParser} />
+        <Route path="/tools/css-grid" component={CSSGrid} />
+        <Route path="/tools/lorem" component={Lorem} />
+        <Route path="/tools/timestamp" component={Timestamp} />
+        <Route path="/tools/json-ts" component={JsonTs} />
+        <Route path="/tools/chmod" component={Chmod} />
+        <Route path="/tools/color-converter" component={ColorConverter} />
+        <Route path="/tools/meta-tags" component={MetaTags} />
+        <Route path="/tools/aspect-ratio" component={AspectRatio} />
+        <Route path="/tools/placeholder" component={PlaceholderImages} />
+        <Route path="/tools/css-animation" component={CSSAnimation} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

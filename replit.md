@@ -43,7 +43,7 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
 - **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
-- **30 pro-grade tools** (all with multi-format export, presets, undo/redo):
+- **40 pro-grade tools** (all with multi-format export, presets, undo/redo):
   1. Blob Generator — Multi-layer SVG blobs with style presets, gradient fills, blend modes, PNG/JPG/WebP/SVG download
   2. Gradient Generator — Linear/Radial/Conic gradients, mood presets, animation, grain overlay, image export
   3. Color Palette Generator — 6 harmony modes, shade/tint generator, WCAG contrast checker, Figma tokens
@@ -74,6 +74,16 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
   28. Image Color Picker — Image upload, click-to-pick colors, auto palette extraction, color frequency
   29. Text Diff — LCS-based text comparison, inline + side-by-side views, colored diff output, presets
   30. URL Parser — URL decomposition (protocol/host/path/hash), query param editor, URL rebuilder
+  31. CSS Grid Generator — Visual grid builder with template columns/rows, gap controls, 6 presets, CSS/Tailwind export
+  32. Lorem Ipsum — 6 generation modes (paragraphs/sentences/words/lists/names/emails), 3 formats, word/char stats
+  33. Timestamp Converter — Unix timestamp ↔ date with 9 date formats, live clock, common epochs, date details
+  34. JSON → TypeScript — JSON to TS interfaces/types/Zod schemas, nested object support, 4 presets
+  35. Chmod Calculator — Unix file permissions with owner/group/others toggles, octal/symbolic display, 12 presets
+  36. Color Converter — HEX/RGB/HSL/HSLA/HWB/CMYK multi-format converter, color picker, 12 presets, copy all
+  37. Meta Tags Generator — SEO meta tags, Open Graph, Twitter cards, Google preview, character counters, Next.js export
+  38. Aspect Ratio Calculator — GCD-based ratio calculation, 12 common ratios, 12 device presets, visual preview
+  39. Placeholder Images — SVG placeholder generator with size/color/text controls, URL/IMG tag/SVG export, 12 presets
+  40. CSS Animation — Keyframe animation builder with 10 presets, timing/iteration/direction/fill controls, live preview
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
@@ -113,18 +123,18 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
 - SQL Formatter: HTML entity escaping before `dangerouslySetInnerHTML`
 
 ### Key Files (Toolify)
-- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (30 tool routes)
+- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (40 tool routes)
 - `artifacts/toolify/src/index.css` — Design tokens (HSL CSS variables)
 - `artifacts/toolify/src/pages/landing.tsx` — Landing page (hero, marquees, FAQ, "why this exists")
-- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (30 tools)
-- `artifacts/toolify/src/pages/tools/` — Individual tool pages (30 tools)
+- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (40 tools)
+- `artifacts/toolify/src/pages/tools/` — Individual tool pages (40 tools)
 - `artifacts/toolify/src/components/navbar.tsx` — Sticky navbar
 - `artifacts/toolify/src/components/tool-layout.tsx` — Reusable tool wrapper
 - `artifacts/toolify/src/components/kinetic-heading.tsx` — Reusable kinetic typography heading
 - `artifacts/toolify/src/components/marquee-row.tsx` — Reusable marquee primitive
 - `artifacts/toolify/src/components/brutal-card.tsx` — Reusable brutalist card with decorative number
 - `artifacts/toolify/src/components/faq-accordion.tsx` — Animated FAQ accordion
-- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (30 tools)
+- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (40 tools)
 
 ## TypeScript & Composite Projects
 
