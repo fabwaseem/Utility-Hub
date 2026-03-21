@@ -43,7 +43,7 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
 - **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
-- **60 pro-grade tools** (all with multi-format export, presets, undo/redo):
+- **70 pro-grade tools** (all with multi-format export, presets, undo/redo):
   1. Blob Generator — Multi-layer SVG blobs with style presets, gradient fills, blend modes, PNG/JPG/WebP/SVG download
   2. Gradient Generator — Linear/Radial/Conic gradients, mood presets, animation, grain overlay, image export
   3. Color Palette Generator — 6 harmony modes, shade/tint generator, WCAG contrast checker, Figma tokens
@@ -104,6 +104,16 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
   58. OG Image Designer — 6 templates (Minimal/Blog/Product/Event/Gradient/Split), 8 color themes, 3 sizes, sanitized SVG output
   59. CSS Counter — Counter-style generator with 9 styles + custom symbols, prefix/suffix, 12 presets (Numbered, Roman, Stars, Checks, Chapter, etc.)
   60. Request Builder — HTTP request code generator for cURL/fetch/axios/Python/Go, method/URL/headers/body builder, 6 presets
+  61. CSS Mask — CSS clip-path & mask generator with circle/ellipse/inset/polygon shapes, 12 polygon presets, live preview
+  62. Cron Builder — Visual 5-field cron expression builder with human-readable description, 12 presets, next 5 runs preview
+  63. CSS Filter — Visual CSS filter chain builder with 9 sliders + drop-shadow, 16 presets, original vs filtered preview
+  64. Hash Generator — Text hashing with SHA-1/256/384/512 via Web Crypto API, all-algorithms view, hash info stats
+  65. JWT Debugger — JWT token decoder with header/payload/signature color-coded sections, claim descriptions, expiry status
+  66. Chmod Calculator — Unix file permissions calculator with 3-role matrix, octal input, symbolic display, 12 presets, chmod commands
+  67. CSS Print — @media print stylesheet generator with page size/orientation/margins, element hiding, font controls, 8 presets
+  68. SVG Optimizer — SVG code cleaner with 8 optimization toggles, size/savings stats, original vs optimized preview
+  69. Color Shades — Tint & shade generator from any base color, 5-13 steps, HEX/HSL/RGB/Tailwind/CSS vars export, 12 color presets
+  70. README Generator — Project README.md generator with features/tech/badges editors, license selector, install commands, 6 project presets
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
@@ -143,18 +153,18 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
 - SQL Formatter: HTML entity escaping before `dangerouslySetInnerHTML`
 
 ### Key Files (Toolify)
-- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (60 tool routes)
+- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (70 tool routes)
 - `artifacts/toolify/src/index.css` — Design tokens (HSL CSS variables)
 - `artifacts/toolify/src/pages/landing.tsx` — Landing page (hero, marquees, FAQ, "why this exists")
-- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (60 tools)
-- `artifacts/toolify/src/pages/tools/` — Individual tool pages (60 tools)
+- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (70 tools)
+- `artifacts/toolify/src/pages/tools/` — Individual tool pages (70 tools)
 - `artifacts/toolify/src/components/navbar.tsx` — Sticky navbar
 - `artifacts/toolify/src/components/tool-layout.tsx` — Reusable tool wrapper
 - `artifacts/toolify/src/components/kinetic-heading.tsx` — Reusable kinetic typography heading
 - `artifacts/toolify/src/components/marquee-row.tsx` — Reusable marquee primitive
 - `artifacts/toolify/src/components/brutal-card.tsx` — Reusable brutalist card with decorative number
 - `artifacts/toolify/src/components/faq-accordion.tsx` — Animated FAQ accordion
-- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (60 tools)
+- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (70 tools)
 
 ## TypeScript & Composite Projects
 

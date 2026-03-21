@@ -76,6 +76,16 @@ const ScrollAnimation = lazy(() => import("./pages/tools/scroll-animation"));
 const OGImage = lazy(() => import("./pages/tools/og-image"));
 const CSSCounter = lazy(() => import("./pages/tools/css-counter"));
 const RequestBuilder = lazy(() => import("./pages/tools/request-builder"));
+const CSSMask = lazy(() => import("./pages/tools/css-mask"));
+const CronBuilder = lazy(() => import("./pages/tools/cron-builder"));
+const CSSFilter = lazy(() => import("./pages/tools/css-filter"));
+const HashGen = lazy(() => import("./pages/tools/hash-gen"));
+const JWTDebugger = lazy(() => import("./pages/tools/jwt-debugger"));
+const ChmodCalc = lazy(() => import("./pages/tools/chmod-calc"));
+const CSSPrint = lazy(() => import("./pages/tools/css-print"));
+const SVGOptimizer = lazy(() => import("./pages/tools/svg-optimizer"));
+const ColorShades = lazy(() => import("./pages/tools/color-shades"));
+const ReadmeGen = lazy(() => import("./pages/tools/readme-gen"));
 
 function LoadingFallback() {
   return (
@@ -157,6 +167,16 @@ function Router() {
         <Route path="/tools/og-image" component={OGImage} />
         <Route path="/tools/css-counter" component={CSSCounter} />
         <Route path="/tools/request-builder" component={RequestBuilder} />
+        <Route path="/tools/css-mask" component={CSSMask} />
+        <Route path="/tools/cron-builder" component={CronBuilder} />
+        <Route path="/tools/css-filter" component={CSSFilter} />
+        <Route path="/tools/hash-gen" component={HashGen} />
+        <Route path="/tools/jwt-debugger" component={JWTDebugger} />
+        <Route path="/tools/chmod-calc" component={ChmodCalc} />
+        <Route path="/tools/css-print" component={CSSPrint} />
+        <Route path="/tools/svg-optimizer" component={SVGOptimizer} />
+        <Route path="/tools/color-shades" component={ColorShades} />
+        <Route path="/tools/readme-gen" component={ReadmeGen} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

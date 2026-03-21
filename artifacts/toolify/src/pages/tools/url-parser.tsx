@@ -6,207 +6,232 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { copyToClipboard } from "@/lib/utils";
 import { toast } from "sonner";
-import { Copy, RotateCcw, Plus, X } from "lucide-react";
+import { Copy, Trash2 } from "lucide-react";
 
-interface ParsedURL {
-  protocol: string;
-  host: string;
-  hostname: string;
-  port: string;
-  pathname: string;
-  search: string;
-  hash: string;
-  origin: string;
-  params: { key: string; value: string }[];
-  valid: boolean;
-  error?: string;
-}
+let _qid = 0;
+function nextId(): string { return `q-${++_qid}`; }
 
-function parseURL(input: string): ParsedURL {
-  const empty: ParsedURL = {
-    protocol: "", host: "", hostname: "", port: "", pathname: "",
-    search: "", hash: "", origin: "", params: [], valid: false,
-  };
+interface QueryParam { id: string; key: string; value: string; }
 
-  if (!input.trim()) return { ...empty, error: "Enter a URL to parse" };
-
-  let urlStr = input.trim();
-  if (!/^[a-z]+:\/\//i.test(urlStr) && !urlStr.startsWith("//")) {
-    urlStr = "https://" + urlStr;
-  }
-
-  try {
-    const url = new URL(urlStr);
-    const params: { key: string; value: string }[] = [];
-    url.searchParams.forEach((value, key) => params.push({ key, value }));
-
-    return {
-      protocol: url.protocol,
-      host: url.host,
-      hostname: url.hostname,
-      port: url.port,
-      pathname: url.pathname,
-      search: url.search,
-      hash: url.hash,
-      origin: url.origin,
-      params,
-      valid: true,
-    };
-  } catch (e: any) {
-    return { ...empty, error: e.message || "Invalid URL" };
-  }
-}
-
-function buildURL(parsed: ParsedURL, params: { key: string; value: string }[]): string {
-  try {
-    const url = new URL(`${parsed.protocol}//${parsed.host}${parsed.pathname}`);
-    if (parsed.port) url.port = parsed.port;
-    if (parsed.hash) url.hash = parsed.hash;
-    params.filter(p => p.key.trim()).forEach(p => url.searchParams.set(p.key, p.value));
-    return url.toString();
-  } catch {
-    return "";
-  }
-}
-
-const PRESETS = [
-  { name: "GITHUB", url: "https://github.com/search?q=react&type=repositories&l=TypeScript" },
-  { name: "API CALL", url: "https://api.example.com/v2/users?page=1&limit=20&sort=name&order=asc" },
-  { name: "LOCALHOST", url: "http://localhost:3000/dashboard?tab=settings&debug=true#section-2" },
-  { name: "COMPLEX", url: "https://maps.google.com/maps?q=40.7128,-74.0060&z=12&output=embed&layer=traffic" },
-  { name: "ENCODED", url: "https://example.com/search?q=hello%20world&lang=en&utm_source=toolify&utm_medium=web" },
-  { name: "MINIMAL", url: "https://example.com" },
+const SAMPLE_URLS = [
+  { name: "FULL URL", url: "https://user:pass@api.example.com:8080/v1/users?page=1&limit=20&sort=name&order=asc#section-2" },
+  { name: "API", url: "https://api.github.com/repos/facebook/react/issues?state=open&labels=bug" },
+  { name: "SEARCH", url: "https://www.google.com/search?q=css+clip-path&tbm=isch&safe=active" },
+  { name: "OAUTH", url: "https://accounts.google.com/o/oauth2/auth?client_id=abc123&redirect_uri=https%3A%2F%2Fexample.com%2Fcallback&scope=email+profile&response_type=code" },
+  { name: "LOCALHOST", url: "http://localhost:3000/api/users?debug=true&verbose=1" },
+  { name: "SIMPLE", url: "https://example.com/blog/my-first-post" },
 ];
 
-export default function URLParser() {
-  const [urlInput, setUrlInput] = useState("https://api.example.com/v2/users?page=1&limit=20&sort=name&order=asc#results");
-  const [editedParams, setEditedParams] = useState<{ key: string; value: string }[] | null>(null);
+function parseQueryString(search: string): QueryParam[] {
+  if (!search || search === "?") return [];
+  const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  const result: QueryParam[] = [];
+  params.forEach((value, key) => {
+    result.push({ id: nextId(), key, value });
+  });
+  return result;
+}
 
-  const parsed = useMemo(() => parseURL(urlInput), [urlInput]);
-  const activeParams = editedParams || parsed.params;
+export default function URLParserTool() {
+  const [rawUrl, setRawUrl] = useState("https://user:pass@api.example.com:8080/v1/users?page=1&limit=20&sort=name&order=asc#section-2");
+  const [buildMode, setBuildMode] = useState(false);
+  const [scheme, setScheme] = useState("https");
+  const [host, setHost] = useState("api.example.com");
+  const [port, setPort] = useState("8080");
+  const [path, setPath] = useState("/v1/users");
+  const [queryParams, setQueryParams] = useState<QueryParam[]>([
+    { id: nextId(), key: "page", value: "1" },
+    { id: nextId(), key: "limit", value: "20" },
+  ]);
+  const [fragment, setFragment] = useState("section-2");
+  const [username, setUsername] = useState("user");
+  const [password, setPassword] = useState("pass");
 
-  const rebuilt = useMemo(() => {
-    if (!parsed.valid) return "";
-    return buildURL(parsed, activeParams);
-  }, [parsed, activeParams]);
-
-  const updateParam = (i: number, field: "key" | "value", val: string) => {
-    const params = [...activeParams];
-    params[i] = { ...params[i], [field]: val };
-    setEditedParams(params);
-  };
-
-  const addParam = () => setEditedParams([...activeParams, { key: "", value: "" }]);
-  const removeParam = (i: number) => setEditedParams(activeParams.filter((_, idx) => idx !== i));
-  const reset = () => { setEditedParams(null); setUrlInput("https://api.example.com/v2/users?page=1&limit=20&sort=name&order=asc#results"); };
-
-  const applyRebuilt = () => {
-    if (rebuilt) {
-      setUrlInput(rebuilt);
-      setEditedParams(null);
+  const parsed = useMemo(() => {
+    try {
+      const u = new URL(rawUrl);
+      return {
+        ok: true as const,
+        protocol: u.protocol.replace(":", ""),
+        username: u.username,
+        password: u.password,
+        hostname: u.hostname,
+        port: u.port,
+        pathname: u.pathname,
+        search: u.search,
+        hash: u.hash.replace("#", ""),
+        origin: u.origin,
+        params: parseQueryString(u.search),
+      };
+    } catch {
+      return { ok: false as const };
     }
-  };
+  }, [rawUrl]);
 
-  const Part = ({ label, value, color = "text-foreground" }: { label: string; value: string; color?: string }) => (
-    value ? (
-      <div className="flex items-start gap-3 py-2 border-b border-border last:border-0">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground w-24 shrink-0 pt-0.5">{label}</span>
-        <button onClick={() => { copyToClipboard(value); toast.success(`${label} copied`); }} className={`font-mono text-sm ${color} hover:text-accent transition-colors text-left break-all`}>{value}</button>
-      </div>
-    ) : null
-  );
+  const builtUrl = useMemo(() => {
+    let url = `${scheme}://`;
+    if (username) {
+      url += username;
+      if (password) url += `:${password}`;
+      url += "@";
+    }
+    url += host;
+    if (port) url += `:${port}`;
+    url += path || "/";
+    if (queryParams.length > 0) {
+      const qs = queryParams.filter(p => p.key).map(p => `${encodeURIComponent(p.key)}=${encodeURIComponent(p.value)}`).join("&");
+      if (qs) url += `?${qs}`;
+    }
+    if (fragment) url += `#${fragment}`;
+    return url;
+  }, [scheme, host, port, path, queryParams, fragment, username, password]);
+
+  const addParam = () => setQueryParams(ps => [...ps, { id: nextId(), key: "", value: "" }]);
+  const updateParam = (id: string, patch: Partial<QueryParam>) => setQueryParams(ps => ps.map(p => p.id === id ? { ...p, ...patch } : p));
+  const removeParam = (id: string) => setQueryParams(ps => ps.filter(p => p.id !== id));
+
+  const componentRows = parsed.ok ? [
+    { label: "PROTOCOL", value: parsed.protocol, color: "text-blue-400" },
+    { label: "USERNAME", value: parsed.username, color: "text-orange-400" },
+    { label: "PASSWORD", value: parsed.password, color: "text-red-400" },
+    { label: "HOSTNAME", value: parsed.hostname, color: "text-green-400" },
+    { label: "PORT", value: parsed.port, color: "text-yellow-400" },
+    { label: "PATHNAME", value: parsed.pathname, color: "text-purple-400" },
+    { label: "SEARCH", value: parsed.search, color: "text-cyan-400" },
+    { label: "HASH", value: parsed.hash, color: "text-pink-400" },
+    { label: "ORIGIN", value: parsed.origin, color: "text-accent" },
+  ] : [];
 
   return (
     <>
       <Navbar />
       <ToolLayout id="url-parser">
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-px bg-border">
-          <div className="bg-background border-2 border-border flex flex-col min-h-[500px]">
-            <div className="border-b-2 border-border p-4 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">URL INPUT</span>
-              <Button variant="ghost" size="sm" onClick={reset}><RotateCcw className="w-3 h-3 mr-1" /> RESET</Button>
+        <div className="grid grid-cols-1 lg:grid-cols-[400px_1fr] gap-px bg-border">
+          <div className="bg-background border-2 border-border p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-bold uppercase tracking-widest text-muted-foreground">{buildMode ? "URL Builder" : "URL Parser"}</span>
+              <button onClick={() => setBuildMode(!buildMode)} className={`border-2 px-2 py-1 text-[8px] font-bold uppercase tracking-widest transition-colors ${buildMode ? "bg-accent text-accent-foreground border-accent" : "border-border text-muted-foreground hover:border-accent"}`}>{buildMode ? "BUILDER" : "PARSER"}</button>
             </div>
 
-            <div className="p-4">
-              <textarea
-                value={urlInput}
-                onChange={e => { setUrlInput(e.target.value); setEditedParams(null); }}
-                className="w-full bg-muted border-2 border-border p-3 font-mono text-sm resize-none min-h-[80px] focus:outline-none focus:border-accent text-foreground break-all"
-                spellCheck={false}
-                placeholder="Enter a URL to parse..."
-              />
-            </div>
-
-            {parsed.valid && (
-              <div className="flex-1 p-4 pt-0 space-y-0">
-                <Part label="PROTOCOL" value={parsed.protocol} color="text-green-400" />
-                <Part label="HOST" value={parsed.host} color="text-blue-400" />
-                <Part label="HOSTNAME" value={parsed.hostname} />
-                <Part label="PORT" value={parsed.port} color="text-orange-400" />
-                <Part label="PATHNAME" value={parsed.pathname} color="text-accent" />
-                <Part label="SEARCH" value={parsed.search} color="text-purple-400" />
-                <Part label="HASH" value={parsed.hash} color="text-red-400" />
-                <Part label="ORIGIN" value={parsed.origin} />
-              </div>
+            {!buildMode ? (
+              <>
+                <div>
+                  <Label>URL</Label>
+                  <textarea value={rawUrl} onChange={e => setRawUrl(e.target.value)} className="w-full bg-muted border-2 border-border px-3 py-2 text-sm font-mono mt-1 focus:outline-none focus:border-accent text-foreground resize-none min-h-[80px]" spellCheck={false} />
+                </div>
+                <div>
+                  <Label>SAMPLES</Label>
+                  <div className="grid grid-cols-3 gap-1 mt-1">
+                    {SAMPLE_URLS.map(s => (
+                      <button key={s.name} onClick={() => setRawUrl(s.url)} className="border-2 border-border px-2 py-1.5 text-[7px] font-bold uppercase tracking-widest text-muted-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors">{s.name}</button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label>SCHEME</Label>
+                    <div className="flex gap-1 mt-1">
+                      {["https", "http"].map(s => (
+                        <button key={s} onClick={() => setScheme(s)} aria-pressed={scheme === s} className={`flex-1 border-2 py-1 text-[9px] font-bold uppercase tracking-widest transition-colors ${scheme === s ? "bg-accent text-accent-foreground border-accent" : "border-border text-muted-foreground hover:border-accent"}`}>{s}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <Label>PORT</Label>
+                    <Input value={port} onChange={e => setPort(e.target.value)} className="mt-1 font-mono text-xs" placeholder="8080" />
+                  </div>
+                </div>
+                <div>
+                  <Label>HOST</Label>
+                  <Input value={host} onChange={e => setHost(e.target.value)} className="mt-1 font-mono text-xs" spellCheck={false} />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label>USERNAME</Label>
+                    <Input value={username} onChange={e => setUsername(e.target.value)} className="mt-1 font-mono text-xs" spellCheck={false} />
+                  </div>
+                  <div>
+                    <Label>PASSWORD</Label>
+                    <Input value={password} onChange={e => setPassword(e.target.value)} className="mt-1 font-mono text-xs" spellCheck={false} />
+                  </div>
+                </div>
+                <div>
+                  <Label>PATH</Label>
+                  <Input value={path} onChange={e => setPath(e.target.value)} className="mt-1 font-mono text-xs" spellCheck={false} />
+                </div>
+                <div>
+                  <div className="flex items-center justify-between">
+                    <Label>QUERY PARAMS — {queryParams.length}</Label>
+                    <button onClick={addParam} className="text-[9px] font-bold text-accent hover:underline">+ ADD</button>
+                  </div>
+                  <div className="space-y-1 mt-1">
+                    {queryParams.map(p => (
+                      <div key={p.id} className="flex gap-1 items-center">
+                        <input value={p.key} onChange={e => updateParam(p.id, { key: e.target.value })} className="bg-muted border border-border px-2 py-1 text-xs font-mono flex-1 focus:outline-none focus:border-accent text-foreground" placeholder="key" spellCheck={false} />
+                        <span className="text-muted-foreground text-xs">=</span>
+                        <input value={p.value} onChange={e => updateParam(p.id, { value: e.target.value })} className="bg-muted border border-border px-2 py-1 text-xs font-mono flex-1 focus:outline-none focus:border-accent text-foreground" placeholder="value" spellCheck={false} />
+                        <button onClick={() => removeParam(p.id)} aria-label={`Remove param ${p.key}`} className="text-muted-foreground hover:text-red-400"><Trash2 className="w-3 h-3" /></button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <Label>FRAGMENT</Label>
+                  <Input value={fragment} onChange={e => setFragment(e.target.value)} className="mt-1 font-mono text-xs" spellCheck={false} />
+                </div>
+              </>
             )}
 
-            {parsed.error && (
-              <div className="p-4">
-                <p className="text-sm text-red-400 font-mono">{parsed.error}</p>
-              </div>
-            )}
-
-            <div className="border-t-2 border-border p-4">
-              <Label>PRESETS</Label>
-              <div className="grid grid-cols-3 gap-1 mt-2">
-                {PRESETS.map(p => (
-                  <button key={p.name} onClick={() => { setUrlInput(p.url); setEditedParams(null); }} className="border-2 border-border px-3 py-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:bg-accent hover:text-accent-foreground hover:border-accent transition-colors text-left">{p.name}</button>
-                ))}
-              </div>
-            </div>
+            <Button variant="outline" className="w-full" onClick={() => { copyToClipboard(buildMode ? builtUrl : rawUrl); toast.success("URL copied"); }}><Copy className="w-3 h-3 mr-2" /> COPY URL</Button>
           </div>
 
-          <div className="bg-background border-2 border-border flex flex-col min-h-[500px]">
-            <div className="border-b-2 border-border p-4 flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-widest text-accent">QUERY PARAMS ({activeParams.length})</span>
-              <div className="flex gap-2">
-                <Button variant="ghost" size="sm" onClick={addParam}><Plus className="w-3 h-3 mr-1" /> ADD</Button>
-                <Button variant="ghost" size="sm" onClick={() => { copyToClipboard(urlInput); toast.success("URL copied"); }}><Copy className="w-3 h-3 mr-1" /> COPY URL</Button>
+          <div className="bg-background border-2 border-border min-h-[500px] flex flex-col">
+            <div className="border-b-2 border-border p-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-accent">{buildMode ? "BUILT URL" : "PARSED COMPONENTS"}</span>
+            </div>
+
+            {buildMode ? (
+              <div className="p-4">
+                <pre className="bg-accent/10 border-2 border-accent/30 p-4 text-sm font-mono break-all text-accent">{builtUrl}</pre>
               </div>
-            </div>
-
-            <div className="flex-1 p-4 space-y-2 overflow-auto">
-              {activeParams.length === 0 && (
-                <p className="text-sm text-muted-foreground">No query parameters. Click ADD to add one.</p>
-              )}
-              {activeParams.map((p, i) => (
-                <div key={i} className="flex gap-1 items-center">
-                  <Input value={p.key} onChange={e => updateParam(i, "key", e.target.value)} placeholder="Key" className="font-mono text-xs flex-1" />
-                  <span className="text-muted-foreground">=</span>
-                  <Input value={p.value} onChange={e => updateParam(i, "value", e.target.value)} placeholder="Value" className="font-mono text-xs flex-1" />
-                  <Button variant="ghost" size="icon" onClick={() => removeParam(i)} className="shrink-0"><X className="w-3 h-3" /></Button>
-                  <Button variant="ghost" size="icon" onClick={() => { copyToClipboard(`${p.key}=${p.value}`); toast.success("Param copied"); }} className="shrink-0"><Copy className="w-3 h-3" /></Button>
+            ) : parsed.ok ? (
+              <>
+                <div className="border-b-2 border-border p-4">
+                  <pre className="bg-muted border-2 border-border p-3 text-xs font-mono break-all">{rawUrl}</pre>
                 </div>
-              ))}
-            </div>
-
-            {editedParams && rebuilt && (
-              <div className="border-t-2 border-border p-4 space-y-3">
-                <Label>REBUILT URL</Label>
-                <div className="relative">
-                  <pre className="bg-muted border-2 border-border p-3 text-xs font-mono overflow-x-auto break-all">{rebuilt}</pre>
-                  <Button variant="ghost" size="icon" aria-label="Copy rebuilt URL" className="absolute top-1 right-1" onClick={() => { copyToClipboard(rebuilt); toast.success("Rebuilt URL copied"); }}><Copy className="w-3 h-3" /></Button>
+                <div className="border-b-2 border-border">
+                  {componentRows.filter(r => r.value).map(r => (
+                    <div key={r.label} className="flex items-center border-b border-border/50 last:border-0">
+                      <span className="w-28 shrink-0 px-4 py-2 text-[9px] font-bold uppercase tracking-widest text-muted-foreground">{r.label}</span>
+                      <span className={`flex-1 px-4 py-2 text-sm font-mono break-all ${r.color}`}>{r.value}</span>
+                      <button onClick={() => { copyToClipboard(r.value); toast.success(`${r.label} copied`); }} aria-label={`Copy ${r.label}`} className="px-3 text-muted-foreground hover:text-accent"><Copy className="w-3 h-3" /></button>
+                    </div>
+                  ))}
                 </div>
-                <Button variant="outline" size="sm" onClick={applyRebuilt}>APPLY TO INPUT</Button>
+                {parsed.params.length > 0 && (
+                  <div className="p-4 flex-1">
+                    <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground block mb-2">QUERY PARAMETERS — {parsed.params.length}</span>
+                    <div className="space-y-1">
+                      {parsed.params.map(p => (
+                        <div key={p.id} className="flex items-center gap-2 border-2 border-border p-2">
+                          <span className="text-xs font-mono font-bold text-cyan-400">{p.key}</span>
+                          <span className="text-muted-foreground">=</span>
+                          <span className="text-xs font-mono text-foreground/80 flex-1 break-all">{p.value}</span>
+                          <span className="text-[8px] font-mono text-muted-foreground">{decodeURIComponent(p.value) !== p.value ? `→ ${decodeURIComponent(p.value)}` : ""}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex-1 flex items-center justify-center">
+                <span className="text-sm text-red-400 font-bold uppercase">INVALID URL</span>
               </div>
             )}
-
-            <div className="border-t-2 border-border p-4">
-              <div className="flex gap-2">
-                <Button variant="outline" size="sm" className="flex-1" onClick={() => { copyToClipboard(urlInput); toast.success("URL copied"); }}><Copy className="w-3 h-3 mr-1" /> FULL URL</Button>
-                <Button variant="outline" size="sm" className="flex-1" onClick={() => { copyToClipboard(JSON.stringify(Object.fromEntries(activeParams.map(p => [p.key, p.value])), null, 2)); toast.success("Params JSON copied"); }}><Copy className="w-3 h-3 mr-1" /> PARAMS JSON</Button>
-              </div>
-            </div>
           </div>
         </div>
       </ToolLayout>
