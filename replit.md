@@ -43,7 +43,7 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
 - **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
-- **70 pro-grade tools** (all with multi-format export, presets, undo/redo):
+- **80 pro-grade tools** (all with multi-format export, presets, undo/redo):
   1. Blob Generator — Multi-layer SVG blobs with style presets, gradient fills, blend modes, PNG/JPG/WebP/SVG download
   2. Gradient Generator — Linear/Radial/Conic gradients, mood presets, animation, grain overlay, image export
   3. Color Palette Generator — 6 harmony modes, shade/tint generator, WCAG contrast checker, Figma tokens
@@ -114,6 +114,16 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
   68. SVG Optimizer — SVG code cleaner with 8 optimization toggles, size/savings stats, original vs optimized preview
   69. Color Shades — Tint & shade generator from any base color, 5-13 steps, HEX/HSL/RGB/Tailwind/CSS vars export, 12 color presets
   70. README Generator — Project README.md generator with features/tech/badges editors, license selector, install commands, 6 project presets
+  71. Image Resizer — Client-side image resize/crop/rotate/flip with format conversion (PNG/JPEG/WebP), quality slider, 12 size presets, drag & drop upload
+  72. QR Generator — QR code generator for text/URL/WiFi/email/phone/SMS, error correction levels, dot style (square/round), color customization, SVG download, 12 presets
+  73. CSS Specificity — CSS specificity calculator with visual ranking, bar chart comparison, color-coded (IDs/classes/elements) breakdown, 16 selector presets
+  74. Emoji Picker — Searchable emoji reference with 8 categories, 6 copy formats (unicode/HTML entity/decimal/shortcode/CSS/JS), recently used, emoji collection builder
+  75. IP Address — IPv4/IPv6 validator & subnet calculator, CIDR notation, network/broadcast/host range, binary representation, 12 presets
+  76. String Utils — 14 case transforms (camelCase/PascalCase/snake_case/kebab-case/etc.), 12 text tools, word/char/line/byte stats, all conversions panel
+  77. Keyframe Animator — Multi-step @keyframes builder with per-keyframe properties, easing/direction/fill controls, live preview with play/pause, CSS output, 12 animation presets
+  78. Env Formatter — .env ↔ JSON ↔ YAML ↔ Docker ↔ shell ↔ TOML converter with variable validation, parsed variables view, 6 project presets
+  79. HTML Entity — HTML entity encoder/decoder with named/decimal/hex formats, 64-entity reference browser with categories, character breakdown, 12 sample presets
+  80. .gitignore Generator — Template-based .gitignore builder with 22 templates (Node/React/Python/Go/Rust/Java/Docker/etc.), custom rules, category filter, comments toggle
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
@@ -153,18 +163,18 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
 - SQL Formatter: HTML entity escaping before `dangerouslySetInnerHTML`
 
 ### Key Files (Toolify)
-- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (70 tool routes)
+- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (80 tool routes)
 - `artifacts/toolify/src/index.css` — Design tokens (HSL CSS variables)
 - `artifacts/toolify/src/pages/landing.tsx` — Landing page (hero, marquees, FAQ, "why this exists")
-- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (70 tools)
-- `artifacts/toolify/src/pages/tools/` — Individual tool pages (70 tools)
+- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (80 tools)
+- `artifacts/toolify/src/pages/tools/` — Individual tool pages (80 tools)
 - `artifacts/toolify/src/components/navbar.tsx` — Sticky navbar
 - `artifacts/toolify/src/components/tool-layout.tsx` — Reusable tool wrapper
 - `artifacts/toolify/src/components/kinetic-heading.tsx` — Reusable kinetic typography heading
 - `artifacts/toolify/src/components/marquee-row.tsx` — Reusable marquee primitive
 - `artifacts/toolify/src/components/brutal-card.tsx` — Reusable brutalist card with decorative number
 - `artifacts/toolify/src/components/faq-accordion.tsx` — Animated FAQ accordion
-- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (70 tools)
+- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (80 tools)
 
 ## TypeScript & Composite Projects
 

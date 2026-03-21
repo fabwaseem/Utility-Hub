@@ -11,7 +11,7 @@ import Marquee from "react-fast-marquee";
 import { useRef, useEffect, useState } from "react";
 
 const STATS = [
-  { number: "70", label: "PRO TOOLS" },
+  { number: "80", label: "PRO TOOLS" },
   { number: "100%", label: "FREE FOREVER" },
   { number: "0ms", label: "SERVER LAG" },
   { number: "∞", label: "EXPORTS" },

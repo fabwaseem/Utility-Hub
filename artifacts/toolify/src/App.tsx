@@ -86,6 +86,16 @@ const CSSPrint = lazy(() => import("./pages/tools/css-print"));
 const SVGOptimizer = lazy(() => import("./pages/tools/svg-optimizer"));
 const ColorShades = lazy(() => import("./pages/tools/color-shades"));
 const ReadmeGen = lazy(() => import("./pages/tools/readme-gen"));
+const ImageResizer = lazy(() => import("./pages/tools/image-resizer"));
+const QRGenerator = lazy(() => import("./pages/tools/qr-generator"));
+const CSSSpecificity = lazy(() => import("./pages/tools/css-specificity"));
+const EmojiPicker = lazy(() => import("./pages/tools/emoji-picker"));
+const IPAddress = lazy(() => import("./pages/tools/ip-address"));
+const StringUtils = lazy(() => import("./pages/tools/string-utils"));
+const KeyframeAnimator = lazy(() => import("./pages/tools/keyframe-animator"));
+const EnvFormatter = lazy(() => import("./pages/tools/env-formatter"));
+const HTMLEntity = lazy(() => import("./pages/tools/html-entity"));
+const GitignoreGen = lazy(() => import("./pages/tools/gitignore-gen"));
 
 function LoadingFallback() {
   return (
@@ -177,6 +187,16 @@ function Router() {
         <Route path="/tools/svg-optimizer" component={SVGOptimizer} />
         <Route path="/tools/color-shades" component={ColorShades} />
         <Route path="/tools/readme-gen" component={ReadmeGen} />
+        <Route path="/tools/image-resizer" component={ImageResizer} />
+        <Route path="/tools/qr-generator" component={QRGenerator} />
+        <Route path="/tools/css-specificity" component={CSSSpecificity} />
+        <Route path="/tools/emoji-picker" component={EmojiPicker} />
+        <Route path="/tools/ip-address" component={IPAddress} />
+        <Route path="/tools/string-utils" component={StringUtils} />
+        <Route path="/tools/keyframe-animator" component={KeyframeAnimator} />
+        <Route path="/tools/env-formatter" component={EnvFormatter} />
+        <Route path="/tools/html-entity" component={HTMLEntity} />
+        <Route path="/tools/gitignore-gen" component={GitignoreGen} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
