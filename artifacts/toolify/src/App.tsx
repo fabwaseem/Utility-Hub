@@ -36,6 +36,16 @@ const UnitConverter = lazy(() => import("./pages/tools/unit-converter"));
 const Markdown = lazy(() => import("./pages/tools/markdown"));
 const UUIDGenerator = lazy(() => import("./pages/tools/uuid"));
 const Base64File = lazy(() => import("./pages/tools/base64-file"));
+const ContrastChecker = lazy(() => import("./pages/tools/contrast-checker"));
+const GradientTailwind = lazy(() => import("./pages/tools/gradient-tailwind"));
+const HtmlJsx = lazy(() => import("./pages/tools/html-jsx"));
+const SQLFormatter = lazy(() => import("./pages/tools/sql-formatter"));
+const Cron = lazy(() => import("./pages/tools/cron"));
+const Password = lazy(() => import("./pages/tools/password"));
+const ApiTester = lazy(() => import("./pages/tools/api-tester"));
+const ColorPicker = lazy(() => import("./pages/tools/color-picker"));
+const TextDiff = lazy(() => import("./pages/tools/text-diff"));
+const URLParser = lazy(() => import("./pages/tools/url-parser"));
 
 function LoadingFallback() {
   return (
@@ -77,6 +87,16 @@ function Router() {
         <Route path="/tools/markdown" component={Markdown} />
         <Route path="/tools/uuid" component={UUIDGenerator} />
         <Route path="/tools/base64-file" component={Base64File} />
+        <Route path="/tools/contrast-checker" component={ContrastChecker} />
+        <Route path="/tools/gradient-tailwind" component={GradientTailwind} />
+        <Route path="/tools/html-jsx" component={HtmlJsx} />
+        <Route path="/tools/sql-formatter" component={SQLFormatter} />
+        <Route path="/tools/cron" component={Cron} />
+        <Route path="/tools/password" component={Password} />
+        <Route path="/tools/api-tester" component={ApiTester} />
+        <Route path="/tools/color-picker" component={ColorPicker} />
+        <Route path="/tools/text-diff" component={TextDiff} />
+        <Route path="/tools/url-parser" component={URLParser} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

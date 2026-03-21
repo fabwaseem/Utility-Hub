@@ -43,7 +43,7 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
 - **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
-- **20 pro-grade tools** (all with multi-format export, presets, undo/redo):
+- **30 pro-grade tools** (all with multi-format export, presets, undo/redo):
   1. Blob Generator — Multi-layer SVG blobs with style presets, gradient fills, blend modes, PNG/JPG/WebP/SVG download
   2. Gradient Generator — Linear/Radial/Conic gradients, mood presets, animation, grain overlay, image export
   3. Color Palette Generator — 6 harmony modes, shade/tint generator, WCAG contrast checker, Figma tokens
@@ -64,6 +64,16 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
   18. Markdown Preview — Live editor with styled preview, GitHub-style rendering, HTML export
   19. UUID Generator — UUID v4 (crypto.randomUUID), Nano ID, custom patterns, bulk generation up to 1000
   20. Base64 File — File drag & drop to Base64, text encode/decode, auto-detection
+  21. Contrast Checker — WCAG AA/AAA compliance, contrast ratio, auto-suggestion, palette audit, CSS export
+  22. Gradient ↔ Tailwind — CSS gradient to Tailwind converter with reverse mode, presets, JSX export
+  23. HTML → JSX — HTML to React JSX converter (class→className, style objects, self-closing, events), component export
+  24. SQL Formatter — SQL formatting with keyword highlighting, minify mode, query explanation, presets
+  25. Cron Generator — Visual cron builder with expression breakdown, human-readable description, next 5 runs
+  26. Password Generator — Secure random + memorable passphrase modes, strength meter, entropy, bulk generation
+  27. API Tester — HTTP request tester (GET/POST/PUT/PATCH/DELETE), headers, body, response viewer, saved requests
+  28. Image Color Picker — Image upload, click-to-pick colors, auto palette extraction, color frequency
+  29. Text Diff — LCS-based text comparison, inline + side-by-side views, colored diff output, presets
+  30. URL Parser — URL decomposition (protocol/host/path/hash), query param editor, URL rebuilder
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
@@ -97,22 +107,24 @@ A premium, client-side SaaS-style web app with no backend needed. Features a **K
 - Markdown preview: Input escaped with `escapeHtml()` before parsing, URL sanitization for links
 - SVG tools: `sanitizeColor` hex validation before SVG interpolation
 - UUID/ID generation: Uses `crypto.randomUUID()` / `crypto.getRandomValues()` (cryptographic)
+- Password generation: Uses `crypto.getRandomValues()` (cryptographic)
 - JWT Decoder: Labels as "DECODED" not "VALID" (no signature verification — client-side only)
 - URL decode: try/catch error handling
+- SQL Formatter: HTML entity escaping before `dangerouslySetInnerHTML`
 
 ### Key Files (Toolify)
-- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (20 tool routes)
+- `artifacts/toolify/src/App.tsx` — Router + dark mode init + lazy loading (30 tool routes)
 - `artifacts/toolify/src/index.css` — Design tokens (HSL CSS variables)
 - `artifacts/toolify/src/pages/landing.tsx` — Landing page (hero, marquees, FAQ, "why this exists")
-- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (20 tools)
-- `artifacts/toolify/src/pages/tools/` — Individual tool pages (20 tools)
+- `artifacts/toolify/src/pages/dashboard.tsx` — Tools directory (30 tools)
+- `artifacts/toolify/src/pages/tools/` — Individual tool pages (30 tools)
 - `artifacts/toolify/src/components/navbar.tsx` — Sticky navbar
 - `artifacts/toolify/src/components/tool-layout.tsx` — Reusable tool wrapper
 - `artifacts/toolify/src/components/kinetic-heading.tsx` — Reusable kinetic typography heading
 - `artifacts/toolify/src/components/marquee-row.tsx` — Reusable marquee primitive
 - `artifacts/toolify/src/components/brutal-card.tsx` — Reusable brutalist card with decorative number
 - `artifacts/toolify/src/components/faq-accordion.tsx` — Animated FAQ accordion
-- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (20 tools)
+- `artifacts/toolify/src/hooks/use-recent-tools.ts` — localStorage recent tools + TOOLS_CATALOG (30 tools)
 
 ## TypeScript & Composite Projects
 
