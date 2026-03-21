@@ -56,6 +56,16 @@ const MetaTags = lazy(() => import("./pages/tools/meta-tags"));
 const AspectRatio = lazy(() => import("./pages/tools/aspect-ratio"));
 const PlaceholderImages = lazy(() => import("./pages/tools/placeholder"));
 const CSSAnimation = lazy(() => import("./pages/tools/css-animation"));
+const CSSVariables = lazy(() => import("./pages/tools/css-variables"));
+const SVGPath = lazy(() => import("./pages/tools/svg-path"));
+const TableGen = lazy(() => import("./pages/tools/table-gen"));
+const Encoding = lazy(() => import("./pages/tools/encoding"));
+const CSSTransition = lazy(() => import("./pages/tools/css-transition"));
+const BorderGen = lazy(() => import("./pages/tools/border-gen"));
+const HTTPStatus = lazy(() => import("./pages/tools/http-status"));
+const TypeScale = lazy(() => import("./pages/tools/type-scale"));
+const TailwindConvert = lazy(() => import("./pages/tools/tailwind-convert"));
+const DataGen = lazy(() => import("./pages/tools/data-gen"));
 
 function LoadingFallback() {
   return (
@@ -117,6 +127,16 @@ function Router() {
         <Route path="/tools/aspect-ratio" component={AspectRatio} />
         <Route path="/tools/placeholder" component={PlaceholderImages} />
         <Route path="/tools/css-animation" component={CSSAnimation} />
+        <Route path="/tools/css-variables" component={CSSVariables} />
+        <Route path="/tools/svg-path" component={SVGPath} />
+        <Route path="/tools/table-gen" component={TableGen} />
+        <Route path="/tools/encoding" component={Encoding} />
+        <Route path="/tools/css-transition" component={CSSTransition} />
+        <Route path="/tools/border-gen" component={BorderGen} />
+        <Route path="/tools/http-status" component={HTTPStatus} />
+        <Route path="/tools/type-scale" component={TypeScale} />
+        <Route path="/tools/tailwind-convert" component={TailwindConvert} />
+        <Route path="/tools/data-gen" component={DataGen} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
