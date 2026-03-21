@@ -96,6 +96,16 @@ const KeyframeAnimator = lazy(() => import("./pages/tools/keyframe-animator"));
 const EnvFormatter = lazy(() => import("./pages/tools/env-formatter"));
 const HTMLEntity = lazy(() => import("./pages/tools/html-entity"));
 const GitignoreGen = lazy(() => import("./pages/tools/gitignore-gen"));
+const JSONSchema = lazy(() => import("./pages/tools/json-schema"));
+const CSSCursor = lazy(() => import("./pages/tools/css-cursor"));
+const TextCounter = lazy(() => import("./pages/tools/text-counter"));
+const ColorMixer = lazy(() => import("./pages/tools/color-mixer"));
+const PackageJson = lazy(() => import("./pages/tools/package-json"));
+const TailwindConfig = lazy(() => import("./pages/tools/tailwind-config"));
+const NumberBase = lazy(() => import("./pages/tools/number-base"));
+const SVGSprite = lazy(() => import("./pages/tools/svg-sprite"));
+const DockerCompose = lazy(() => import("./pages/tools/docker-compose"));
+const CSSTextStroke = lazy(() => import("./pages/tools/css-text-stroke"));
 
 function LoadingFallback() {
   return (
@@ -197,6 +207,16 @@ function Router() {
         <Route path="/tools/env-formatter" component={EnvFormatter} />
         <Route path="/tools/html-entity" component={HTMLEntity} />
         <Route path="/tools/gitignore-gen" component={GitignoreGen} />
+        <Route path="/tools/json-schema" component={JSONSchema} />
+        <Route path="/tools/css-cursor" component={CSSCursor} />
+        <Route path="/tools/text-counter" component={TextCounter} />
+        <Route path="/tools/color-mixer" component={ColorMixer} />
+        <Route path="/tools/package-json" component={PackageJson} />
+        <Route path="/tools/tailwind-config" component={TailwindConfig} />
+        <Route path="/tools/number-base" component={NumberBase} />
+        <Route path="/tools/svg-sprite" component={SVGSprite} />
+        <Route path="/tools/docker-compose" component={DockerCompose} />
+        <Route path="/tools/css-text-stroke" component={CSSTextStroke} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
