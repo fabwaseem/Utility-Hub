@@ -43,12 +43,12 @@ artifacts-monorepo/
 A premium, client-side SaaS-style web app with no backend needed. Features a dark premium UI (inspired by Vercel/Linear) with:
 - **Landing page**: Hero with bold heading, tools showcase, stats
 - **Tools dashboard**: Search, category filter (Design/Dev), recently used tools
-- **5 fully working tools**:
-  1. Blob Generator — SVG blob shapes with complexity/randomness controls
-  2. Gradient Generator — Linear/Radial gradient with color stops + CSS/Tailwind output
-  3. Color Palette Generator — Harmonious color palettes with harmony rules
-  4. Box Shadow Generator — Multi-layer CSS box shadow builder
-  5. JSON Formatter — Format, minify, validate JSON with syntax highlighting
+- **5 pro-grade tools** (all with multi-format export, presets, undo/redo, URL sharing):
+  1. Blob Generator — Multi-layer SVG blobs with style presets (Organic/Liquid/Sharp/Abstract/Smooth), gradient fills, blend modes, lock properties, PNG/JPG/WebP/SVG download
+  2. Gradient Generator — Linear/Radial/Conic gradients with unlimited stops, mood presets (Sunset/Ocean/Cyberpunk/Forest/etc.), animation toggle, grain/noise overlay, 1920x1080 image export
+  3. Color Palette Generator — 6 harmony modes (Analogous/Complementary/Triadic/Split-Complementary/Monochromatic/Tetradic), shade/tint generator, WCAG contrast checker, HSL info, Figma token export
+  4. Box Shadow Generator — Multi-layer shadows, inset toggle, Neumorphism mode (raised/pressed with light angle), Glass presets, preview on different element shapes (card/button/circle/input)
+  5. JSON Formatter — 5 view modes (Formatted/Tree/TypeScript types/Zod schema/Diff), collapsible tree with path copy, search, configurable indent, JSON diff viewer
 
 ### Tech Stack (Toolify)
 - React 19 + Vite
