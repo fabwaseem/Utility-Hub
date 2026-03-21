@@ -77,11 +77,7 @@ const OGImage = lazy(() => import("./pages/tools/og-image"));
 const CSSCounter = lazy(() => import("./pages/tools/css-counter"));
 const RequestBuilder = lazy(() => import("./pages/tools/request-builder"));
 const CSSMask = lazy(() => import("./pages/tools/css-mask"));
-const CronBuilder = lazy(() => import("./pages/tools/cron-builder"));
-const CSSFilter = lazy(() => import("./pages/tools/css-filter"));
 const HashGen = lazy(() => import("./pages/tools/hash-gen"));
-const JWTDebugger = lazy(() => import("./pages/tools/jwt-debugger"));
-const ChmodCalc = lazy(() => import("./pages/tools/chmod-calc"));
 const CSSPrint = lazy(() => import("./pages/tools/css-print"));
 const SVGOptimizer = lazy(() => import("./pages/tools/svg-optimizer"));
 const ColorShades = lazy(() => import("./pages/tools/color-shades"));
@@ -92,7 +88,6 @@ const CSSSpecificity = lazy(() => import("./pages/tools/css-specificity"));
 const EmojiPicker = lazy(() => import("./pages/tools/emoji-picker"));
 const IPAddress = lazy(() => import("./pages/tools/ip-address"));
 const StringUtils = lazy(() => import("./pages/tools/string-utils"));
-const KeyframeAnimator = lazy(() => import("./pages/tools/keyframe-animator"));
 const EnvFormatter = lazy(() => import("./pages/tools/env-formatter"));
 const HTMLEntity = lazy(() => import("./pages/tools/html-entity"));
 const GitignoreGen = lazy(() => import("./pages/tools/gitignore-gen"));
@@ -116,6 +111,11 @@ const ESLintConfig = lazy(() => import("./pages/tools/eslint-config"));
 const CommitMessage = lazy(() => import("./pages/tools/commit-message"));
 const CSSOutline = lazy(() => import("./pages/tools/css-outline"));
 const PrettierConfig = lazy(() => import("./pages/tools/prettier-config"));
+const JsonCsv = lazy(() => import("./pages/tools/json-csv"));
+const HtmlMinifier = lazy(() => import("./pages/tools/html-minifier"));
+const MediaQuery = lazy(() => import("./pages/tools/media-query"));
+const FontPair = lazy(() => import("./pages/tools/font-pair"));
+const CodeScreenshot = lazy(() => import("./pages/tools/code-screenshot"));
 
 function LoadingFallback() {
   return (
@@ -198,11 +198,7 @@ function Router() {
         <Route path="/tools/css-counter" component={CSSCounter} />
         <Route path="/tools/request-builder" component={RequestBuilder} />
         <Route path="/tools/css-mask" component={CSSMask} />
-        <Route path="/tools/cron-builder" component={CronBuilder} />
-        <Route path="/tools/css-filter" component={CSSFilter} />
         <Route path="/tools/hash-gen" component={HashGen} />
-        <Route path="/tools/jwt-debugger" component={JWTDebugger} />
-        <Route path="/tools/chmod-calc" component={ChmodCalc} />
         <Route path="/tools/css-print" component={CSSPrint} />
         <Route path="/tools/svg-optimizer" component={SVGOptimizer} />
         <Route path="/tools/color-shades" component={ColorShades} />
@@ -213,7 +209,6 @@ function Router() {
         <Route path="/tools/emoji-picker" component={EmojiPicker} />
         <Route path="/tools/ip-address" component={IPAddress} />
         <Route path="/tools/string-utils" component={StringUtils} />
-        <Route path="/tools/keyframe-animator" component={KeyframeAnimator} />
         <Route path="/tools/env-formatter" component={EnvFormatter} />
         <Route path="/tools/html-entity" component={HTMLEntity} />
         <Route path="/tools/gitignore-gen" component={GitignoreGen} />
@@ -237,6 +232,11 @@ function Router() {
         <Route path="/tools/commit-message" component={CommitMessage} />
         <Route path="/tools/css-outline" component={CSSOutline} />
         <Route path="/tools/prettier-config" component={PrettierConfig} />
+        <Route path="/tools/json-csv" component={JsonCsv} />
+        <Route path="/tools/html-minifier" component={HtmlMinifier} />
+        <Route path="/tools/media-query" component={MediaQuery} />
+        <Route path="/tools/font-pair" component={FontPair} />
+        <Route path="/tools/code-screenshot" component={CodeScreenshot} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>
