@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "Smooth animations and page transitions"
+  "clsx": "Utility for conditionally joining classNames"
+  "tailwind-merge": "Utility to safely merge Tailwind classes"
+
+images:
+  - path: "artifacts/toolify/public/images/hero-mesh.png"
+    description: "Abstract dark background with soft glowing gradient mesh in deep indigo, cyan, and navy. Subtle, minimal, premium SaaS aesthetic. Very dark."
+    aspect_ratio: "16:9"
+
+notes:
+  - All tools are fully client-side. No backend API integration required.
+  - LocalStorage is used for persisting 'Recently Used' tools.

@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Toolify"
+version = "1.0.0"
+id = "artifacts/toolify"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18674
+
+[services.development]
+run = "pnpm --filter @workspace/toolify run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/toolify", "run", "build" ]
+publicDir = "artifacts/toolify/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18674"
+BASE_PATH = "/"
