@@ -40,9 +40,9 @@ artifacts-monorepo/
 ## Toolify — All-in-One Developer & Designer Utilities
 
 ### Description
-A premium, client-side SaaS-style web app with no backend needed. Features a dark premium UI (inspired by Vercel/Linear) with:
-- **Landing page**: Hero with bold heading, tools showcase, stats
-- **Tools dashboard**: Search, category filter (Design/Dev), recently used tools
+A premium, client-side SaaS-style web app with no backend needed. Features a **Kinetic Typography brutalist design system** with:
+- **Landing page**: Massive viewport-width typography hero, infinite scrolling marquees, hairline grid tool cards, parallax scroll effects
+- **Tools dashboard**: Search, category filter (Design/Dev), recently used tools, massive decorative numbers
 - **5 pro-grade tools** (all with multi-format export, presets, undo/redo, URL sharing):
   1. Blob Generator — Multi-layer SVG blobs with style presets (Organic/Liquid/Sharp/Abstract/Smooth), gradient fills, blend modes, lock properties, PNG/JPG/WebP/SVG download
   2. Gradient Generator — Linear/Radial/Conic gradients with unlimited stops, mood presets (Sunset/Ocean/Cyberpunk/Forest/etc.), animation toggle, grain/noise overlay, 1920x1080 image export
@@ -54,19 +54,28 @@ A premium, client-side SaaS-style web app with no backend needed. Features a dar
 - React 19 + Vite
 - TypeScript
 - Tailwind CSS v4
-- ShadCN UI components
+- ShadCN UI components (customized for brutalist style)
 - Wouter (routing)
-- Framer Motion (animations)
+- Framer Motion (animations, parallax)
+- react-fast-marquee (infinite scrolling sections)
 - Lucide React (icons)
 - Sonner (toasts)
 - localStorage (recently used tools, state persistence)
 
-### Design System
-- Background: `#0B0F19` (HSL: 225 39% 7%)
-- Surface/Card: `#111827` (HSL: 221 39% 11%)
-- Primary: `#6366F1` Indigo (HSL: 239 84% 67%)
-- Accent: `#22D3EE` Cyan (HSL: 188 86% 53%)
-- Muted text: `#9CA3AF` (HSL: 218 11% 65%)
+### Design System — Kinetic Typography
+- **Font**: Space Grotesk (Google Fonts) + JetBrains Mono
+- **Background**: `#09090B` (rich black)
+- **Foreground**: `#FAFAFA` (off-white)
+- **Accent**: `#DFE104` (acid yellow)
+- **Muted**: `#27272A` / `#A1A1AA`
+- **Border**: `#3F3F46` (zinc 700)
+- **Border radius**: 0px everywhere (sharp brutalist corners)
+- **Shadows**: None (completely flat design)
+- **Typography**: All headings/buttons/labels UPPERCASE, tracking-tighter on display text, tracking-widest on small labels
+- **Hero**: `clamp(3rem,12vw,14rem)` viewport-responsive type
+- **Motion**: Infinite marquees (react-fast-marquee), Framer Motion scroll parallax, hard color inversions on hover
+- **Noise texture**: SVG feTurbulence overlay, opacity 0.03, mix-blend-overlay
+- **Accessibility**: prefers-reduced-motion respected for marquees and animations
 - Default dark mode (forced)
 
 ### Key Files (Toolify)

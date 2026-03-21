@@ -100,7 +100,7 @@ function getWCAGLabel(ratio: number): { label: string; color: string } {
 }
 
 const defaultState: PaletteState = {
-  baseHex: '#6366F1',
+  baseHex: '#DFE104',
   harmony: 'analogous',
   showShades: false,
   lockedColors: [],
@@ -157,7 +157,7 @@ export default function ColorPalette() {
       <ToolLayout id="palette">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-card border border-border/50 p-5 rounded-2xl space-y-5">
+            <div className="bg-background border-2 border-border p-5  space-y-5">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-muted-foreground">Controls</span>
                 <div className="flex gap-1">
@@ -169,11 +169,11 @@ export default function ColorPalette() {
               <div className="space-y-2">
                 <Label className="text-xs">Base Color</Label>
                 <div className="flex gap-3">
-                  <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-border/50 color-picker-wrapper shrink-0 shadow-sm">
+                  <div className="relative w-12 h-12  overflow-hidden border-2 border-border color-picker-wrapper shrink-0 ">
                     <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: state.baseHex }} />
                     <input type="color" value={state.baseHex} onChange={(e) => updateState({ baseHex: e.target.value.toUpperCase() })} />
                   </div>
-                  <div className="flex-1 bg-background border border-border/50 rounded-xl px-4 py-3 text-base font-mono flex items-center tracking-wider">
+                  <div className="flex-1 bg-background border-2 border-border  px-4 py-3 text-base font-mono flex items-center tracking-wider">
                     {state.baseHex}
                   </div>
                 </div>
@@ -185,10 +185,10 @@ export default function ColorPalette() {
                   {HARMONY_MODES.map(mode => (
                     <button key={mode.value} onClick={() => updateState({ harmony: mode.value })}
                       className={cn(
-                        "px-3 py-2 rounded-xl text-left transition-all border",
+                        "px-3 py-2  text-left transition-all border",
                         state.harmony === mode.value
-                          ? "bg-primary/10 border-primary text-primary"
-                          : "bg-background border-border/50 text-muted-foreground hover:border-border"
+                          ? "bg-accent/10 border-accent text-accent"
+                          : "bg-background border-border text-muted-foreground hover:border-accent"
                       )}
                     >
                       <div className="text-xs font-medium">{mode.label}</div>
@@ -198,8 +198,8 @@ export default function ColorPalette() {
                 </div>
               </div>
 
-              <div className="flex gap-2 pt-3 border-t border-border/50">
-                <Button variant="outline" className="flex-1 bg-white/5 h-9 text-sm" onClick={randomize}>
+              <div className="flex gap-2 pt-3 border-t border-border">
+                <Button variant="outline" className="flex-1 bg-muted/30 h-9 text-sm" onClick={randomize}>
                   <Dices className="w-4 h-4 mr-2" /> Random
                 </Button>
                 <Button variant="outline" className="h-9 text-sm px-3"
@@ -209,7 +209,7 @@ export default function ColorPalette() {
               </div>
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl">
+            <div className="bg-background border-2 border-border p-5 ">
               <button onClick={() => setShowAccessibility(!showAccessibility)}
                 className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors w-full">
                 <Eye className="w-4 h-4" />
@@ -224,8 +224,8 @@ export default function ColorPalette() {
                       <div className="flex gap-1.5">
                         {palette.map((hex, i) => (
                           <button key={i} onClick={() => setContrastCheck(prev => ({ fg: hex, bg: prev?.bg || '#FFFFFF' }))}
-                            className={cn("w-7 h-7 rounded-md border-2 transition-all",
-                              contrastCheck?.fg === hex ? "border-primary scale-110" : "border-border/50"
+                            className={cn("w-7 h-7  border-2 transition-all",
+                              contrastCheck?.fg === hex ? "border-accent scale-110" : "border-border"
                             )} style={{ backgroundColor: hex }} />
                         ))}
                       </div>
@@ -235,8 +235,8 @@ export default function ColorPalette() {
                       <div className="flex gap-1.5">
                         {['#FFFFFF', '#000000', ...palette].map((hex, i) => (
                           <button key={i} onClick={() => setContrastCheck(prev => ({ fg: prev?.fg || '#000000', bg: hex }))}
-                            className={cn("w-7 h-7 rounded-md border-2 transition-all",
-                              contrastCheck?.bg === hex ? "border-primary scale-110" : "border-border/50"
+                            className={cn("w-7 h-7  border-2 transition-all",
+                              contrastCheck?.bg === hex ? "border-accent scale-110" : "border-border"
                             )} style={{ backgroundColor: hex }} />
                         ))}
                       </div>
@@ -246,8 +246,8 @@ export default function ColorPalette() {
                     const ratio = getContrastRatio(contrastCheck.fg, contrastCheck.bg);
                     const wcag = getWCAGLabel(ratio);
                     return (
-                      <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3">
-                        <div className="w-16 h-10 rounded-lg flex items-center justify-center text-sm font-bold"
+                      <div className="bg-background border-2 border-border  p-3 flex items-center gap-3">
+                        <div className="w-16 h-10  flex items-center justify-center text-sm font-bold"
                           style={{ backgroundColor: contrastCheck.bg, color: contrastCheck.fg }}>Aa</div>
                         <div className="flex-1">
                           <div className="text-sm font-medium">Ratio: {ratio.toFixed(2)}:1</div>
@@ -261,7 +261,7 @@ export default function ColorPalette() {
               )}
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl">
+            <div className="bg-background border-2 border-border p-5 ">
               <PresetPanel
                 presets={presets}
                 onSave={(name) => addPreset(name, state)}
@@ -273,14 +273,14 @@ export default function ColorPalette() {
           </div>
 
           <div className="lg:col-span-8 flex flex-col gap-5">
-            <div className="bg-card border border-border/50 rounded-2xl overflow-hidden">
+            <div className="bg-background border-2 border-border  overflow-hidden">
               <div className="flex min-h-[300px]">
                 {palette.map((hex, i) => (
                   <div key={i} className="flex-1 group relative transition-all duration-300 hover:flex-[1.5] cursor-pointer"
                     onClick={() => { copyToClipboard(hex); toast({ description: `Copied ${hex}` }); }}>
                     <div className="absolute inset-0" style={{ backgroundColor: hex }} />
                     <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-end h-32">
-                      <div className="bg-white/20 backdrop-blur-md text-white px-3 py-1.5 rounded-lg font-mono text-sm flex items-center gap-2 mb-1 transition-colors">
+                      <div className="bg-muted/50 backdrop-blur-md text-white px-3 py-1.5  font-mono text-sm flex items-center gap-2 mb-1 transition-colors">
                         <Copy className="w-3 h-3" /> {hex}
                       </div>
                       {(() => {
@@ -294,7 +294,7 @@ export default function ColorPalette() {
               </div>
 
               {state.showShades && (
-                <div className="border-t border-border/50">
+                <div className="border-t border-border">
                   {palette.map((hex, pi) => (
                     <div key={pi} className="flex">
                       {generateShades(hex).map((shade, si) => (
@@ -316,8 +316,8 @@ export default function ColorPalette() {
               {palette.map((hex, i) => {
                 const { h, s, l } = hexToHSL(hex);
                 return (
-                  <div key={i} className="bg-card border border-border/50 rounded-xl p-3 text-center space-y-1">
-                    <div className="w-full h-8 rounded-lg mb-2" style={{ backgroundColor: hex }} />
+                  <div key={i} className="bg-background border-2 border-border  p-3 text-center space-y-1">
+                    <div className="w-full h-8  mb-2" style={{ backgroundColor: hex }} />
                     <div className="text-xs font-mono font-medium">{hex}</div>
                     <div className="text-[10px] text-muted-foreground font-mono">HSL({h}, {s}%, {l}%)</div>
                   </div>

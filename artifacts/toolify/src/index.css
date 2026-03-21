@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -40,51 +40,49 @@
   --color-destructive-foreground: hsl(var(--destructive-foreground));
   --color-destructive-border: var(--destructive-border);
 
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Space Grotesk', 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
 }
 
 :root, .dark {
-  /* Toolify is dark mode by default/forced as requested */
-  --background: 225 39% 7%;      /* #0B0F19 */
-  --foreground: 0 0% 100%;
-  
-  --card: 221 39% 11%;           /* #111827 */
-  --card-foreground: 0 0% 100%;
-  --card-border: 215 25% 18%;
-  
-  --popover: 221 39% 11%;
-  --popover-foreground: 0 0% 100%;
-  --popover-border: 215 25% 18%;
-  
-  --primary: 239 84% 67%;        /* #6366F1 - Indigo */
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 221 39% 15%;
-  --secondary-foreground: 0 0% 100%;
-  
-  --muted: 221 39% 15%;
-  --muted-foreground: 218 11% 65%; /* #9CA3AF */
-  
-  --accent: 188 86% 53%;         /* #22D3EE - Cyan */
-  --accent-foreground: 225 39% 7%;
-  
+  --background: 240 6% 4%;
+  --foreground: 0 0% 98%;
+
+  --card: 240 6% 4%;
+  --card-foreground: 0 0% 98%;
+  --card-border: 240 4% 26%;
+
+  --popover: 240 6% 4%;
+  --popover-foreground: 0 0% 98%;
+  --popover-border: 240 4% 26%;
+
+  --primary: 60 94% 45%;
+  --primary-foreground: 0 0% 0%;
+
+  --secondary: 240 4% 16%;
+  --secondary-foreground: 0 0% 98%;
+
+  --muted: 240 4% 16%;
+  --muted-foreground: 240 5% 65%;
+
+  --accent: 60 94% 45%;
+  --accent-foreground: 0 0% 0%;
+
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  
-  --border: 215 25% 18%;         /* Subtle dark border */
-  --input: 215 25% 18%;
-  --ring: 239 84% 67%;
-  
-  --radius: 0.75rem;
 
-  /* Elevation */
+  --border: 240 4% 26%;
+  --input: 240 4% 26%;
+  --ring: 60 94% 45%;
+
+  --radius: 0px;
+
   --elevate-1: rgba(255,255,255, 0.04);
   --elevate-2: rgba(255,255,255, 0.09);
   --opaque-button-border-intensity: 9;
@@ -94,42 +92,45 @@
   * {
     @apply border-border;
   }
-  
+
   html {
     color-scheme: dark;
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground selection:bg-primary/30;
+    @apply font-sans antialiased bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-semibold tracking-tight;
+    @apply font-bold tracking-tighter uppercase;
+  }
+
+  ::selection {
+    background: hsl(60 94% 45% / 0.3);
+    color: hsl(0 0% 98%);
   }
 }
 
-/* Custom range slider styling for webkit */
 input[type=range] {
-  @apply h-2 bg-muted rounded-full appearance-none cursor-pointer border-none;
+  @apply h-1.5 bg-muted appearance-none cursor-pointer border-none;
 }
 
 input[type=range]::-webkit-slider-thumb {
-  @apply appearance-none w-5 h-5 bg-primary rounded-full shadow-lg border-2 border-background cursor-grab transition-transform hover:scale-110 active:scale-95;
+  @apply appearance-none w-4 h-4 bg-accent rounded-none border-2 border-background cursor-grab transition-transform hover:scale-110 active:scale-95;
 }
 
-/* Custom color picker styling wrapper */
 .color-picker-wrapper input[type="color"] {
   @apply opacity-0 absolute inset-0 w-full h-full cursor-pointer;
 }
 
-/* Syntax Highlighting for JSON */
-.json-key { @apply text-cyan-400; }
+.json-key { @apply text-accent; }
 .json-string { @apply text-green-400; }
 .json-number { @apply text-amber-400; }
-.json-boolean { @apply text-indigo-400; }
-.json-null { @apply text-rose-400; }
+.json-boolean { @apply text-blue-400; }
+.json-null { @apply text-red-400; }
 
-/* Gradient animation */
 @keyframes gradient-shift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -140,12 +141,17 @@ input[type=range]::-webkit-slider-thumb {
   animation: gradient-shift 6s ease infinite;
 }
 
-/* Scrollbar hide utility */
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Custom scrollbar for dark theme */
-::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); }
 ::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-shift,
+  .marquee-container {
+    animation: none !important;
+  }
+}

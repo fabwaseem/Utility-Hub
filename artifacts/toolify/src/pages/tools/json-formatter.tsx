@@ -94,7 +94,7 @@ function TreeNode({ keyName, value, path, depth, searchTerm }: TreeNodeProps) {
   return (
     <div className={cn("font-mono text-sm", matchesSearch && "bg-amber-500/10 rounded")}>
       <div
-        className={cn("flex items-center gap-1 py-0.5 px-1 rounded hover:bg-white/5 group cursor-pointer")}
+        className={cn("flex items-center gap-1 py-0.5 px-1 rounded hover:bg-muted/30 group cursor-pointer")}
         style={{ paddingLeft: `${depth * 16 + 4}px` }}
         onClick={() => isObject && setExpanded(!expanded)}
       >
@@ -226,8 +226,8 @@ export default function JsonFormatter() {
       <Navbar />
       <ToolLayout id="json">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 min-h-[600px]">
-          <div className="flex flex-col bg-card border border-border/50 rounded-2xl overflow-hidden shadow-lg shadow-black/20">
-            <div className="bg-background border-b border-border/50 px-4 py-2.5 flex justify-between items-center">
+          <div className="flex flex-col bg-background border-2 border-border  overflow-hidden ">
+            <div className="bg-background border-b border-border px-4 py-2.5 flex justify-between items-center">
               <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
                 <FileCode className="w-4 h-4" /> Input JSON
               </div>
@@ -244,14 +244,14 @@ export default function JsonFormatter() {
               className="flex-1 resize-none border-0 rounded-none bg-transparent font-mono text-sm p-4 focus-visible:ring-0 focus-visible:ring-offset-0 text-foreground/90 min-h-[400px]"
               spellCheck="false"
             />
-            <div className="bg-background border-t border-border/50 px-4 py-2 flex items-center justify-between">
+            <div className="bg-background border-t border-border px-4 py-2 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <Label className="text-xs text-muted-foreground">Indent:</Label>
                 <div className="flex gap-1">
                   {[2, 4].map(n => (
                     <button key={n} onClick={() => setIndentSize(n)}
                       className={cn("px-2 py-0.5 rounded text-xs font-medium border transition-all",
-                        indentSize === n ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground"
+                        indentSize === n ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground"
                       )}>{n}</button>
                   ))}
                 </div>
@@ -260,8 +260,8 @@ export default function JsonFormatter() {
             </div>
           </div>
 
-          <div className="flex flex-col bg-card border border-border/50 rounded-2xl overflow-hidden shadow-lg shadow-black/20 relative">
-            <div className="bg-background border-b border-border/50 px-4 py-2.5 flex justify-between items-center">
+          <div className="flex flex-col bg-background border-2 border-border  overflow-hidden  relative">
+            <div className="bg-background border-b border-border px-4 py-2.5 flex justify-between items-center">
               <div className="flex items-center gap-2 text-sm font-medium">
                 {error ? (
                   <span className="text-destructive flex items-center gap-1.5">
@@ -287,11 +287,11 @@ export default function JsonFormatter() {
               </div>
             </div>
 
-            <div className="flex bg-background/50 border-b border-border/50 overflow-x-auto">
+            <div className="flex bg-background/50 border-b border-border overflow-x-auto">
               {viewModes.map(vm => (
                 <button key={vm.value} onClick={() => setViewMode(vm.value)}
                   className={cn("px-3 py-2 text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1 border-b-2 -mb-px",
-                    viewMode === vm.value ? "text-primary border-primary" : "text-muted-foreground border-transparent hover:text-foreground"
+                    viewMode === vm.value ? "text-accent border-accent" : "text-muted-foreground border-transparent hover:text-foreground"
                   )}>
                   <vm.icon className="w-3 h-3" /> {vm.label}
                 </button>
@@ -299,7 +299,7 @@ export default function JsonFormatter() {
             </div>
 
             {viewMode === 'tree' && (
-              <div className="px-4 py-2 border-b border-border/50 bg-background/30">
+              <div className="px-4 py-2 border-b border-border bg-background/30">
                 <div className="relative">
                   <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                   <Input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}
@@ -311,7 +311,7 @@ export default function JsonFormatter() {
 
             <div className="flex-1 overflow-auto bg-[#0d1117] p-4 text-sm font-mono leading-relaxed relative min-h-[350px]">
               {error ? (
-                <div className="text-destructive whitespace-pre-wrap font-sans bg-destructive/10 border border-destructive/20 p-4 rounded-lg">
+                <div className="text-destructive whitespace-pre-wrap font-sans bg-destructive/10 border-2 border-destructive/20 p-4 ">
                   <div className="font-medium mb-2">Parse Error</div>
                   {error}
                   <div className="mt-3 text-xs text-destructive/70">
@@ -340,11 +340,11 @@ export default function JsonFormatter() {
                     value={diffInput}
                     onChange={(e) => setDiffInput(e.target.value)}
                     placeholder="Paste second JSON to compare..."
-                    className="resize-none border border-border/50 rounded-lg bg-background/30 font-mono text-xs p-3 focus-visible:ring-0 h-32"
+                    className="resize-none border-2 border-border  bg-background/30 font-mono text-xs p-3 focus-visible:ring-0 h-32"
                     spellCheck="false"
                   />
                   {diffResult && (
-                    <div className="space-y-0 text-xs border border-border/50 rounded-lg overflow-hidden">
+                    <div className="space-y-0 text-xs border-2 border-border  overflow-hidden">
                       {diffResult.map((line, i) => (
                         <div key={i} className={cn("flex",
                           line.type === 'same' && 'bg-transparent',

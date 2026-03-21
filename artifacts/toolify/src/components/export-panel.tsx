@@ -2,13 +2,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { copyToClipboard, downloadFile } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
-import { Copy, Download, Check, Share2, Code, Braces, FileCode, Palette } from "lucide-react";
+import { Copy, Download, Check, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type ExportFormat = {
   label: string;
   value: string;
-  language?: string;
 };
 
 interface ExportPanelProps {
@@ -45,40 +44,27 @@ export function ExportPanel({ formats, svgContent, onShare, filename = "export",
     if (svgContent) downloadFile(svgContent, `${filename}.svg`, 'image/svg+xml');
   };
 
-  const tabIcons: Record<string, any> = {
-    'CSS': Palette,
-    'Tailwind': Code,
-    'React': Braces,
-    'SCSS': FileCode,
-    'JSON': Braces,
-    'Inline': Code,
-  };
-
   return (
-    <div className={cn("bg-card border border-border/50 rounded-2xl overflow-hidden", className)}>
-      <div className="flex items-center border-b border-border/50 overflow-x-auto scrollbar-hide">
-        {formats.map((format, i) => {
-          const Icon = tabIcons[format.label] || Code;
-          return (
-            <button
-              key={i}
-              onClick={() => setActiveTab(i)}
-              className={cn(
-                "px-4 py-3 text-sm font-medium whitespace-nowrap transition-all flex items-center gap-1.5 border-b-2 -mb-px",
-                activeTab === i
-                  ? "text-primary border-primary bg-primary/5"
-                  : "text-muted-foreground border-transparent hover:text-foreground hover:bg-white/5"
-              )}
-            >
-              <Icon className="w-3.5 h-3.5" />
-              {format.label}
-            </button>
-          );
-        })}
+    <div className={cn("border-2 border-border overflow-hidden", className)}>
+      <div className="flex items-center border-b-2 border-border overflow-x-auto scrollbar-hide">
+        {formats.map((format, i) => (
+          <button
+            key={i}
+            onClick={() => setActiveTab(i)}
+            className={cn(
+              "px-5 py-3 text-xs font-bold uppercase tracking-widest whitespace-nowrap transition-all border-b-2 -mb-[2px]",
+              activeTab === i
+                ? "text-accent border-accent bg-accent/5"
+                : "text-muted-foreground border-transparent hover:text-foreground hover:bg-muted/30"
+            )}
+          >
+            {format.label}
+          </button>
+        ))}
       </div>
 
       <div className="p-4">
-        <div className="bg-background/80 rounded-xl p-4 font-mono text-sm border border-border/50 overflow-x-auto max-h-[200px] overflow-y-auto whitespace-pre leading-relaxed text-foreground/80">
+        <div className="bg-muted/30 border-2 border-border p-4 font-mono text-sm overflow-x-auto max-h-[200px] overflow-y-auto whitespace-pre leading-relaxed text-foreground/80">
           {formats[activeTab]?.value}
         </div>
 
@@ -98,7 +84,7 @@ export function ExportPanel({ formats, svgContent, onShare, filename = "export",
               <Download className="w-3.5 h-3.5" /> File
             </Button>
           </div>
-          <Button size="sm" onClick={handleCopy} className="gap-1.5 min-w-[120px]">
+          <Button size="sm" onClick={handleCopy} className="gap-1.5 min-w-[140px]">
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             {copied ? "Copied!" : `Copy ${formats[activeTab]?.label}`}
           </Button>

@@ -76,7 +76,7 @@ function generateBlobPath(points: number, radius: number, randomness: number, se
 }
 
 const defaultLayer: BlobLayer = {
-  id: '1', color: '#6366F1', opacity: 100, seed: 42,
+  id: '1', color: '#DFE104', opacity: 100, seed: 42,
   complexity: 6, randomness: 0.5, offsetX: 0, offsetY: 0, scale: 1, blendMode: 'normal',
 };
 
@@ -85,7 +85,7 @@ const defaultState: BlobState = {
   activeLayer: 0,
   bgColor: 'transparent',
   useGradientFill: false,
-  gradientColor1: '#6366F1',
+  gradientColor1: '#DFE104',
   gradientColor2: '#22D3EE',
   animated: false,
   style: 'organic',
@@ -212,7 +212,7 @@ export default function BlobGenerator() {
       <ToolLayout id="blob">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-card border border-border/50 p-5 rounded-2xl space-y-5">
+            <div className="bg-background border-2 border-border p-5  space-y-5">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-muted-foreground">Controls</span>
                 <div className="flex gap-1">
@@ -233,8 +233,8 @@ export default function BlobGenerator() {
                       key={key}
                       onClick={() => applyStyle(key)}
                       className={cn(
-                        "px-3 py-1.5 rounded-lg text-xs font-medium transition-all border",
-                        state.style === key ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground hover:border-border"
+                        "px-3 py-1.5  text-xs font-medium transition-all border",
+                        state.style === key ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground hover:border-accent"
                       )}
                     >{s.label}</button>
                   ))}
@@ -277,29 +277,29 @@ export default function BlobGenerator() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => updateState({ useGradientFill: !state.useGradientFill })}
-                    className={cn("px-3 py-1.5 rounded-lg text-xs font-medium border transition-all",
-                      state.useGradientFill ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground"
+                    className={cn("px-3 py-1.5  text-xs font-medium border transition-all",
+                      state.useGradientFill ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground"
                     )}
                   >Gradient</button>
                 </div>
                 {state.useGradientFill ? (
                   <div className="flex gap-2">
-                    <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-border/50 color-picker-wrapper shrink-0">
+                    <div className="relative w-8 h-8  overflow-hidden border-2 border-border color-picker-wrapper shrink-0">
                       <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: state.gradientColor1 }} />
                       <input type="color" value={state.gradientColor1} onChange={(e) => updateState({ gradientColor1: e.target.value })} />
                     </div>
-                    <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-border/50 color-picker-wrapper shrink-0">
+                    <div className="relative w-8 h-8  overflow-hidden border-2 border-border color-picker-wrapper shrink-0">
                       <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: state.gradientColor2 }} />
                       <input type="color" value={state.gradientColor2} onChange={(e) => updateState({ gradientColor2: e.target.value })} />
                     </div>
                   </div>
                 ) : (
                   <div className="flex gap-2">
-                    <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-border/50 color-picker-wrapper shrink-0">
+                    <div className="relative w-8 h-8  overflow-hidden border-2 border-border color-picker-wrapper shrink-0">
                       <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: layer.color }} />
                       <input type="color" value={layer.color} onChange={(e) => updateLayer({ color: e.target.value })} />
                     </div>
-                    <div className="flex-1 bg-background border border-border/50 rounded-lg px-3 py-1.5 text-xs font-mono flex items-center">
+                    <div className="flex-1 bg-background border-2 border-border  px-3 py-1.5 text-xs font-mono flex items-center">
                       {layer.color.toUpperCase()}
                     </div>
                   </div>
@@ -314,14 +314,14 @@ export default function BlobGenerator() {
                 <input type="range" min="10" max="100" value={layer.opacity} onChange={(e) => updateLayer({ opacity: Number(e.target.value) })} className="w-full" />
               </div>
 
-              <div className="pt-3 border-t border-border/50 space-y-2">
-                <Button variant="outline" className="w-full bg-white/5 h-9 text-sm" onClick={randomize}>
+              <div className="pt-3 border-t border-border space-y-2">
+                <Button variant="outline" className="w-full bg-muted/30 h-9 text-sm" onClick={randomize}>
                   <Dices className="w-4 h-4 mr-2" /> Randomize
                 </Button>
               </div>
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl space-y-4">
+            <div className="bg-background border-2 border-border p-5  space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium flex items-center gap-2"><Layers className="w-4 h-4" /> Layers</span>
                 <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={addLayer} disabled={state.layers.length >= 5}>
@@ -334,11 +334,11 @@ export default function BlobGenerator() {
                     key={l.id}
                     onClick={() => updateState({ activeLayer: i })}
                     className={cn(
-                      "flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-all border",
-                      state.activeLayer === i ? "border-primary/50 bg-primary/5" : "border-transparent hover:bg-white/5"
+                      "flex items-center gap-2 p-2  cursor-pointer transition-all border",
+                      state.activeLayer === i ? "border-accent bg-accent/5" : "border-transparent hover:bg-muted/30"
                     )}
                   >
-                    <div className="w-5 h-5 rounded border border-border/50" style={{ backgroundColor: l.color, opacity: l.opacity / 100 }} />
+                    <div className="w-5 h-5 rounded border-2 border-border" style={{ backgroundColor: l.color, opacity: l.opacity / 100 }} />
                     <span className="text-xs flex-1">Layer {i + 1}</span>
                     <span className="text-[10px] text-muted-foreground">{l.blendMode}</span>
                     {state.layers.length > 1 && (
@@ -357,7 +357,7 @@ export default function BlobGenerator() {
                     {BLEND_MODES.map(bm => (
                       <button key={bm} onClick={() => updateLayer({ blendMode: bm })}
                         className={cn("px-2 py-1 rounded text-[10px] font-medium border transition-all capitalize",
-                          layer.blendMode === bm ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground"
+                          layer.blendMode === bm ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground"
                         )}>{bm}</button>
                     ))}
                   </div>
@@ -365,7 +365,7 @@ export default function BlobGenerator() {
               )}
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl">
+            <div className="bg-background border-2 border-border p-5 ">
               <PresetPanel
                 presets={presets}
                 onSave={(name) => addPreset(name, state)}
@@ -377,11 +377,11 @@ export default function BlobGenerator() {
           </div>
 
           <div className="lg:col-span-8 flex flex-col gap-5">
-            <div className="flex-1 bg-card border border-border/50 rounded-2xl min-h-[400px] flex items-center justify-center relative overflow-hidden"
+            <div className="flex-1 bg-background border-2 border-border  min-h-[400px] flex items-center justify-center relative overflow-hidden"
               style={{ background: state.bgColor !== 'transparent' ? state.bgColor : undefined }}
             >
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '20px 20px' }} />
-              <svg ref={svgRef} viewBox="0 0 400 400" className="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] drop-shadow-2xl relative z-10">
+              <svg ref={svgRef} viewBox="0 0 400 400" className="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] relative z-10">
                 {state.useGradientFill && (
                   <defs>
                     <linearGradient id="blobGradPreview" x1="0%" y1="0%" x2="100%" y2="100%">

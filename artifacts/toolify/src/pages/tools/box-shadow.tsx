@@ -157,10 +157,10 @@ export default function BoxShadow() {
   ], [state, boxShadowValue]);
 
   const shapeClasses: Record<string, string> = {
-    card: 'w-48 h-48 sm:w-64 sm:h-64 rounded-2xl',
-    button: 'w-48 h-14 sm:w-64 sm:h-16 rounded-xl',
+    card: 'w-48 h-48 sm:w-64 sm:h-64',
+    button: 'w-48 h-14 sm:w-64 sm:h-16',
     circle: 'w-40 h-40 sm:w-56 sm:h-56 rounded-full',
-    input: 'w-48 h-12 sm:w-64 sm:h-14 rounded-lg',
+    input: 'w-48 h-12 sm:w-64 sm:h-14',
   };
 
   return (
@@ -169,7 +169,7 @@ export default function BoxShadow() {
       <ToolLayout id="shadow">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-card border border-border/50 p-5 rounded-2xl space-y-5">
+            <div className="bg-background border-2 border-border p-5  space-y-5">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-muted-foreground">Controls</span>
                 <div className="flex gap-1">
@@ -178,15 +178,15 @@ export default function BoxShadow() {
                 </div>
               </div>
 
-              <div className="flex p-1 bg-background border border-border/50 rounded-lg">
+              <div className="flex p-1 bg-background border-2 border-border ">
                 {(['custom', 'neumorphism', 'glass'] as const).map(m => (
                   <button key={m} onClick={() => {
                     if (m === 'neumorphism') applyNeumorphism('raised');
                     else if (m === 'glass') applyGlass(0);
                     else updateState({ mode: m });
                   }}
-                    className={cn("flex-1 py-1.5 text-xs font-medium rounded-md transition-all capitalize",
-                      state.mode === m ? "bg-card shadow-sm text-foreground" : "text-muted-foreground"
+                    className={cn("flex-1 py-1.5 text-xs font-medium  transition-all capitalize",
+                      state.mode === m ? "bg-background  text-foreground" : "text-muted-foreground"
                     )}>{m}</button>
                 ))}
               </div>
@@ -228,10 +228,10 @@ export default function BoxShadow() {
                   <div className="space-y-1.5">
                     {state.layers.map((l, i) => (
                       <div key={l.id} onClick={() => updateState({ activeLayer: i })}
-                        className={cn("flex items-center gap-2 p-2 rounded-lg cursor-pointer transition-all border",
-                          state.activeLayer === i ? "border-primary/50 bg-primary/5" : "border-transparent hover:bg-white/5"
+                        className={cn("flex items-center gap-2 p-2  cursor-pointer transition-all border",
+                          state.activeLayer === i ? "border-accent bg-accent/5" : "border-transparent hover:bg-muted/30"
                         )}>
-                        <div className="w-4 h-4 rounded border border-border/50" style={{ backgroundColor: l.color, opacity: l.opacity / 100 }} />
+                        <div className="w-4 h-4 rounded border-2 border-border" style={{ backgroundColor: l.color, opacity: l.opacity / 100 }} />
                         <span className="text-xs flex-1">{l.inset ? 'Inset ' : ''}Layer {i + 1}</span>
                         <span className="text-[10px] text-muted-foreground">{l.x},{l.y} b{l.blur}</span>
                         {state.layers.length > 1 && (
@@ -243,11 +243,11 @@ export default function BoxShadow() {
                     ))}
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-border/50">
+                  <div className="space-y-3 pt-3 border-t border-border">
                     <div className="flex items-center gap-2">
                       <button onClick={() => updateLayer({ inset: !layer.inset })}
-                        className={cn("px-3 py-1.5 rounded-lg text-xs font-medium border transition-all",
-                          layer.inset ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground"
+                        className={cn("px-3 py-1.5  text-xs font-medium border transition-all",
+                          layer.inset ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground"
                         )}>Inset</button>
                     </div>
 
@@ -269,7 +269,7 @@ export default function BoxShadow() {
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1">
                         <Label className="text-xs">Color</Label>
-                        <div className="relative w-full h-9 rounded-lg overflow-hidden border border-border/50 color-picker-wrapper">
+                        <div className="relative w-full h-9  overflow-hidden border-2 border-border color-picker-wrapper">
                           <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: layer.color }} />
                           <input type="color" value={layer.color} onChange={(e) => updateLayer({ color: e.target.value })} />
                         </div>
@@ -286,24 +286,24 @@ export default function BoxShadow() {
                 </div>
               )}
 
-              <Button variant="outline" className="w-full bg-white/5 h-9 text-sm" onClick={randomize}>
+              <Button variant="outline" className="w-full bg-muted/30 h-9 text-sm" onClick={randomize}>
                 <Dices className="w-4 h-4 mr-2" /> Randomize
               </Button>
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl space-y-3">
+            <div className="bg-background border-2 border-border p-5  space-y-3">
               <Label className="text-xs text-muted-foreground">Preview Shape</Label>
               <div className="flex gap-1.5 flex-wrap">
                 {(['card', 'button', 'circle', 'input'] as const).map(shape => (
                   <button key={shape} onClick={() => updateState({ previewShape: shape })}
-                    className={cn("px-3 py-1.5 rounded-lg text-xs font-medium border transition-all capitalize",
-                      state.previewShape === shape ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground"
+                    className={cn("px-3 py-1.5  text-xs font-medium border transition-all capitalize",
+                      state.previewShape === shape ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground"
                     )}>{shape}</button>
                 ))}
               </div>
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl">
+            <div className="bg-background border-2 border-border p-5 ">
               <PresetPanel
                 presets={presets}
                 onSave={(name) => addPreset(name, state)}
@@ -315,14 +315,14 @@ export default function BoxShadow() {
           </div>
 
           <div className="lg:col-span-8 flex flex-col gap-5">
-            <div className="flex-1 rounded-2xl min-h-[400px] flex items-center justify-center relative overflow-hidden border border-border/50"
+            <div className="flex-1  min-h-[400px] flex items-center justify-center relative overflow-hidden border-2 border-border"
               style={{ backgroundColor: state.previewBg }}>
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '20px 20px' }} />
               <div
-                className={cn("bg-card border border-white/5 transition-all duration-200 flex items-center justify-center relative z-10", shapeClasses[state.previewShape])}
+                className={cn("bg-background border-2 border-border transition-all duration-200 flex items-center justify-center relative z-10", shapeClasses[state.previewShape])}
                 style={{ boxShadow: boxShadowValue }}
               >
-                <div className="w-12 h-1 bg-white/10 rounded-full" />
+                <div className="w-12 h-1 bg-muted/30 " />
               </div>
             </div>
 

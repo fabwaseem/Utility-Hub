@@ -33,7 +33,7 @@ export function PresetPanel<T>({ presets, onSave, onLoad, onRemove, onToggleFavo
     <div className={cn("space-y-3", className)}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors w-full"
+        className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors w-full"
       >
         <FolderOpen className="w-4 h-4" />
         Presets ({presets.length})
@@ -45,8 +45,8 @@ export function PresetPanel<T>({ presets, onSave, onLoad, onRemove, onToggleFavo
             <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Preset name..."
-              className="h-9 text-sm bg-background"
+              placeholder="PRESET NAME..."
+              className="h-9 text-xs font-bold uppercase tracking-widest"
               onKeyDown={(e) => e.key === 'Enter' && handleSave()}
             />
             <Button size="sm" variant="outline" onClick={handleSave} disabled={!name.trim()} className="shrink-0 h-9">
@@ -55,20 +55,20 @@ export function PresetPanel<T>({ presets, onSave, onLoad, onRemove, onToggleFavo
           </div>
 
           {sorted.length > 0 && (
-            <div className="space-y-1 max-h-[200px] overflow-y-auto">
+            <div className="space-y-0 max-h-[200px] overflow-y-auto border-2 border-border">
               {sorted.map(preset => (
                 <div
                   key={preset.id}
-                  className="flex items-center gap-2 p-2 rounded-lg hover:bg-white/5 group cursor-pointer transition-colors"
+                  className="flex items-center gap-2 px-3 py-2 hover:bg-muted group cursor-pointer transition-colors border-b border-border last:border-b-0"
                   onClick={() => onLoad(preset.data)}
                 >
                   <button
                     onClick={(e) => { e.stopPropagation(); onToggleFavorite(preset.id); }}
                     className="shrink-0"
                   >
-                    <Star className={cn("w-3.5 h-3.5", preset.isFavorite ? "fill-amber-400 text-amber-400" : "text-muted-foreground/50")} />
+                    <Star className={cn("w-3.5 h-3.5", preset.isFavorite ? "fill-accent text-accent" : "text-muted-foreground/50")} />
                   </button>
-                  <span className="text-sm flex-1 truncate">{preset.name}</span>
+                  <span className="text-xs font-bold uppercase tracking-wider flex-1 truncate">{preset.name}</span>
                   <button
                     onClick={(e) => { e.stopPropagation(); onRemove(preset.id); }}
                     className="shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"

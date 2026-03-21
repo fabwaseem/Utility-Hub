@@ -42,7 +42,7 @@ const defaultState: GradientState = {
   type: 'linear',
   angle: 135,
   stops: [
-    { color: '#6366F1', position: 0 },
+    { color: '#DFE104', position: 0 },
     { color: '#22D3EE', position: 100 },
   ],
   animated: false,
@@ -163,7 +163,7 @@ export default function GradientGenerator() {
       <ToolLayout id="gradient">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-card border border-border/50 p-5 rounded-2xl space-y-5">
+            <div className="bg-background border-2 border-border p-5  space-y-5">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-muted-foreground">Controls</span>
                 <div className="flex gap-1">
@@ -172,11 +172,11 @@ export default function GradientGenerator() {
                 </div>
               </div>
 
-              <div className="flex p-1 bg-background border border-border/50 rounded-lg">
+              <div className="flex p-1 bg-background border-2 border-border ">
                 {(['linear', 'radial', 'conic'] as const).map(t => (
                   <button key={t} onClick={() => updateState({ type: t })}
-                    className={cn("flex-1 py-1.5 text-xs font-medium rounded-md transition-all capitalize",
-                      state.type === t ? "bg-card shadow-sm text-foreground" : "text-muted-foreground"
+                    className={cn("flex-1 py-1.5 text-xs font-medium  transition-all capitalize",
+                      state.type === t ? "bg-background  text-foreground" : "text-muted-foreground"
                     )}>{t}</button>
                 ))}
               </div>
@@ -191,7 +191,7 @@ export default function GradientGenerator() {
                 </div>
               )}
 
-              <div className="space-y-3 pt-3 border-t border-border/50">
+              <div className="space-y-3 pt-3 border-t border-border">
                 <div className="flex justify-between items-center">
                   <Label className="text-xs">Color Stops</Label>
                   <Button variant="ghost" size="sm" className="h-7 text-xs px-2" onClick={addStop} disabled={state.stops.length >= 8}>
@@ -199,11 +199,11 @@ export default function GradientGenerator() {
                   </Button>
                 </div>
 
-                <div className="w-full h-8 rounded-lg border border-border/50 overflow-hidden relative" style={{ background: cssValue }} />
+                <div className="w-full h-8  border-2 border-border overflow-hidden relative" style={{ background: cssValue }} />
 
                 {state.stops.map((stop, i) => (
-                  <div key={i} className="flex items-center gap-2 bg-background border border-border/50 p-2 rounded-lg">
-                    <div className="relative w-7 h-7 rounded-md overflow-hidden color-picker-wrapper shrink-0">
+                  <div key={i} className="flex items-center gap-2 bg-background border-2 border-border p-2 ">
+                    <div className="relative w-7 h-7  overflow-hidden color-picker-wrapper shrink-0">
                       <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: stop.color }} />
                       <input type="color" value={stop.color} onChange={(e) => updateStop(i, 'color', e.target.value)} />
                     </div>
@@ -219,31 +219,31 @@ export default function GradientGenerator() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-3 pt-3 border-t border-border/50">
+              <div className="flex items-center gap-3 pt-3 border-t border-border">
                 <button onClick={() => updateState({ animated: !state.animated })}
-                  className={cn("px-3 py-1.5 rounded-lg text-xs font-medium border transition-all",
-                    state.animated ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground"
+                  className={cn("px-3 py-1.5  text-xs font-medium border transition-all",
+                    state.animated ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground"
                   )}>Animated</button>
                 <button onClick={() => updateState({ noise: !state.noise })}
-                  className={cn("px-3 py-1.5 rounded-lg text-xs font-medium border transition-all",
-                    state.noise ? "bg-primary/10 border-primary text-primary" : "bg-background border-border/50 text-muted-foreground"
+                  className={cn("px-3 py-1.5  text-xs font-medium border transition-all",
+                    state.noise ? "bg-accent/10 border-accent text-accent" : "bg-background border-border text-muted-foreground"
                   )}>Grain</button>
               </div>
 
-              <Button variant="outline" className="w-full bg-white/5 h-9 text-sm" onClick={randomize}>
+              <Button variant="outline" className="w-full bg-muted/30 h-9 text-sm" onClick={randomize}>
                 <Dices className="w-4 h-4 mr-2" /> Randomize
               </Button>
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl space-y-3">
-              <div className="flex items-center gap-2 text-sm font-medium"><Sparkles className="w-4 h-4 text-primary" /> Mood Presets</div>
+            <div className="bg-background border-2 border-border p-5  space-y-3">
+              <div className="flex items-center gap-2 text-sm font-medium"><Sparkles className="w-4 h-4 text-accent" /> Mood Presets</div>
               <div className="grid grid-cols-4 gap-1.5">
                 {Object.entries(MOOD_PRESETS).map(([key, preset]) => {
                   const bg = `linear-gradient(135deg, ${preset.stops.map(s => `${s.color} ${s.position}%`).join(', ')})`;
                   return (
                     <button key={key} onClick={() => updateState({ stops: preset.stops, angle: preset.angle })}
                       className="group flex flex-col items-center gap-1">
-                      <div className="w-full aspect-square rounded-lg border border-border/50 group-hover:border-primary/50 transition-all group-hover:scale-105" style={{ background: bg }} />
+                      <div className="w-full aspect-square  border-2 border-border group-hover:border-accent transition-all group-hover:scale-105" style={{ background: bg }} />
                       <span className="text-[10px] text-muted-foreground group-hover:text-foreground">{preset.label}</span>
                     </button>
                   );
@@ -251,7 +251,7 @@ export default function GradientGenerator() {
               </div>
             </div>
 
-            <div className="bg-card border border-border/50 p-5 rounded-2xl">
+            <div className="bg-background border-2 border-border p-5 ">
               <PresetPanel
                 presets={presets}
                 onSave={(name) => addPreset(name, state)}
@@ -264,7 +264,7 @@ export default function GradientGenerator() {
 
           <div className="lg:col-span-8 flex flex-col gap-5">
             <div ref={previewRef}
-              className={cn("flex-1 rounded-2xl min-h-[400px] shadow-2xl border border-border/50 relative overflow-hidden",
+              className={cn("flex-1  min-h-[400px]  border-2 border-border relative overflow-hidden",
                 state.animated && "animate-gradient-shift"
               )}
               style={{
@@ -272,7 +272,7 @@ export default function GradientGenerator() {
                 ...(state.animated ? { backgroundSize: '200% 200%' } : {}),
               }}
             >
-              <div className="absolute inset-0 rounded-2xl border border-white/10 pointer-events-none" />
+              <div className="absolute inset-0  border-2 border-border pointer-events-none" />
               {state.noise && (
                 <div className="absolute inset-0 pointer-events-none" style={{
                   backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='${state.noiseOpacity}'/%3E%3C/svg%3E")`,

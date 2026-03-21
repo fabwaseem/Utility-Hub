@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
-import { Search, Command } from "lucide-react";
+import { Search, Command, ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Navbar } from "@/components/navbar";
 import { useRecentTools, TOOLS_CATALOG } from "@/hooks/use-recent-tools";
-import * as Icons from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
@@ -13,7 +11,6 @@ export default function Dashboard() {
   const [filter, setFilter] = useState<'All' | 'Design' | 'Dev'>('All');
   const { recent } = useRecentTools();
 
-  // Keyboard shortcut for search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
@@ -26,7 +23,7 @@ export default function Dashboard() {
   }, []);
 
   const filteredTools = TOOLS_CATALOG.filter(t => {
-    const matchesSearch = t.name.toLowerCase().includes(search.toLowerCase()) || 
+    const matchesSearch = t.name.toLowerCase().includes(search.toLowerCase()) ||
                           t.description.toLowerCase().includes(search.toLowerCase());
     const matchesFilter = filter === 'All' || t.category === filter;
     return matchesSearch && matchesFilter;
@@ -35,35 +32,38 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-        <div className="mb-12">
-          <h1 className="text-4xl font-bold mb-6">Tools Directory</h1>
-          
+
+      <main className="max-w-[95vw] mx-auto px-4 py-24">
+        <div className="mb-16">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter uppercase leading-[0.85] mb-8">
+            Tools<br />
+            <span className="text-accent">Directory</span>
+          </h1>
+
           <div className="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
             <div className="relative w-full sm:max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-              <Input 
+              <Search className="absolute left-0 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+              <Input
                 id="search-input"
-                placeholder="Search tools..." 
-                className="pl-10 h-12 rounded-xl bg-card border-border/50 focus:border-primary w-full text-base"
+                placeholder="SEARCH TOOLS..."
+                className="pl-8 h-12 text-base font-bold uppercase tracking-widest border-b-2 border-border focus-visible:border-accent"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs text-muted-foreground bg-background px-2 py-1 rounded-md border border-border">
+              <div className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs text-muted-foreground border-2 border-border px-2 py-1 font-bold uppercase tracking-widest">
                 <Command className="w-3 h-3" /> K
               </div>
             </div>
-            
-            <div className="flex gap-2 p-1 bg-card border border-border/50 rounded-xl overflow-x-auto w-full sm:w-auto">
+
+            <div className="flex gap-0 border-2 border-border overflow-hidden">
               {['All', 'Design', 'Dev'].map(cat => (
                 <button
                   key={cat}
                   onClick={() => setFilter(cat as any)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-                    filter === cat 
-                      ? 'bg-primary text-primary-foreground shadow-sm' 
-                      : 'text-muted-foreground hover:text-foreground hover:bg-white/5'
+                  className={`px-6 py-3 text-sm font-bold uppercase tracking-widest transition-all whitespace-nowrap ${
+                    filter === cat
+                      ? 'bg-accent text-accent-foreground'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
                 >
                   {cat}
@@ -74,71 +74,67 @@ export default function Dashboard() {
         </div>
 
         {recent.length > 0 && !search && filter === 'All' && (
-          <div className="mb-12">
-            <h2 className="text-lg font-semibold mb-4 text-muted-foreground flex items-center gap-2">
+          <div className="mb-16">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6 flex items-center gap-3">
+              <span className="w-8 h-px bg-accent" />
               Recently Used
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {recent.slice(0, 4).map((tool) => {
-                const Icon = Icons[tool.icon as keyof typeof Icons] as any;
-                return (
-                  <Link key={`recent-${tool.id}`} href={tool.path}>
-                    <div className="bg-card border border-border/50 rounded-xl p-4 flex items-center gap-4 hover:bg-white/5 transition-colors cursor-pointer group">
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
-                        {Icon && <Icon className="w-5 h-5" />}
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">{tool.name}</h3>
-                        <p className="text-xs text-muted-foreground">{tool.category}</p>
-                      </div>
-                    </div>
-                  </Link>
-                )
-              })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-border">
+              {recent.slice(0, 4).map((tool) => (
+                <Link key={`recent-${tool.id}`} href={tool.path}>
+                  <div className="bg-background p-6 group cursor-pointer transition-all duration-300 hover:bg-accent">
+                    <h3 className="font-bold text-lg uppercase tracking-tighter text-foreground group-hover:text-accent-foreground transition-colors">{tool.name}</h3>
+                    <p className="text-xs uppercase tracking-widest text-muted-foreground group-hover:text-accent-foreground/60 transition-colors mt-1">{tool.category}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         )}
 
         <div>
-          <h2 className="text-lg font-semibold mb-6 text-muted-foreground">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-6 flex items-center gap-3">
+            <span className="w-8 h-px bg-accent" />
             {search ? 'Search Results' : `${filter === 'All' ? 'All' : filter} Tools`}
-            <span className="ml-2 text-sm font-normal opacity-60">({filteredTools.length})</span>
+            <span className="text-accent">({filteredTools.length})</span>
           </h2>
-          
+
           {filteredTools.length === 0 ? (
-            <div className="text-center py-20 bg-card rounded-2xl border border-border/50 border-dashed">
+            <div className="text-center py-32 border-2 border-border border-dashed">
               <Search className="w-12 h-12 text-muted-foreground/30 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-1">No tools found</h3>
-              <p className="text-muted-foreground">Try adjusting your search or filters.</p>
+              <h3 className="text-2xl font-bold uppercase tracking-tighter mb-2">No tools found</h3>
+              <p className="text-muted-foreground tracking-tight">Try adjusting your search or filters.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredTools.map((tool, i) => {
-                const Icon = Icons[tool.icon as keyof typeof Icons] as any;
-                return (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.05, duration: 0.2 }}
-                    key={tool.id}
-                  >
-                    <Link href={tool.path}>
-                      <div className="bg-card border border-border/50 rounded-2xl p-6 h-full flex flex-col hover:border-primary/50 hover:bg-card/80 transition-all group hover:shadow-lg hover:shadow-primary/5 cursor-pointer">
-                        <div className="flex justify-between items-start mb-4">
-                          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-white/5 to-white/10 border border-white/10 flex items-center justify-center text-foreground group-hover:text-primary group-hover:scale-110 transition-all">
-                            {Icon && <Icon className="w-6 h-6" />}
-                          </div>
-                          <Badge variant="secondary" className="bg-white/5 text-xs font-normal border-border/50">
-                            {tool.category}
-                          </Badge>
-                        </div>
-                        <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">{tool.name}</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed flex-grow">{tool.description}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border">
+              {filteredTools.map((tool, i) => (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05, duration: 0.2 }}
+                  key={tool.id}
+                >
+                  <Link href={tool.path}>
+                    <div className="bg-background p-8 md:p-10 h-full flex flex-col cursor-pointer group transition-all duration-300 hover:bg-accent relative overflow-hidden min-h-[240px] justify-between">
+                      <div className="flex justify-between items-start mb-auto">
+                        <span className="text-[5rem] md:text-[6rem] font-bold tracking-tighter leading-none text-muted/60 group-hover:text-accent-foreground/10 transition-colors select-none" aria-hidden="true">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground group-hover:text-accent-foreground/60 transition-colors border-2 border-border group-hover:border-accent-foreground/20 px-2 py-1">
+                          {tool.category}
+                        </span>
                       </div>
-                    </Link>
-                  </motion.div>
-                )
-              })}
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold uppercase tracking-tighter mb-2 text-foreground group-hover:text-accent-foreground transition-colors">{tool.name}</h3>
+                        <p className="text-sm text-muted-foreground group-hover:text-accent-foreground/70 transition-colors tracking-tight leading-tight">{tool.description}</p>
+                        <div className="flex items-center gap-1 mt-3 text-xs font-bold uppercase tracking-widest text-accent group-hover:text-accent-foreground transition-colors opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300">
+                          Open <ArrowRight className="w-3 h-3" />
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
             </div>
           )}
         </div>
