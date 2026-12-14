@@ -1,0 +1,6 @@
+{
+  "installCommand": "pnpm install --no-frozen-lockfile",
+  "buildCommand": "pnpm --filter @workspace/toolify build",
+  "outputDirectory": "artifacts/toolify/dist/public",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
