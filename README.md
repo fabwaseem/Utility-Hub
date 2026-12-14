@@ -2,7 +2,7 @@
 
 A suite of 100 free developer and designer utilities that run entirely in the browser. No backend, no accounts, nothing is uploaded. Brutalist, type-driven interface in a dark theme.
 
-Live: https://utility-hub.vercel.app
+Live: https://utility-hub-azure.vercel.app
 
 ## Tools
 
